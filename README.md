@@ -6,9 +6,9 @@ I build AI agents, Telegram bots and websites. In the past year I shipped more t
 
 | Project | What was broken | Pull request |
 | --- | --- | --- |
-| [Telegram for macOS](https://github.com/TelegramMessenger/telegram-macos) | A forwarded message lost its price in a paid chat and its "every day" repeat, and a muted channel still rang. | [#4927](https://github.com/TelegramMessenger/telegram-macos/pull/4927) |
-| [T3 Code](https://github.com/pingdotgg/t3code) | On Windows, reverting an agent's changes could delete files outside the project. | [#66901](https://github.com/pingdotgg/t3code/pull/66901) |
-| [Excel MCP Server](https://github.com/haris-musa/excel-mcp-server) | Editing one cell rewrote the workbook's charts and broke them. | [#404](https://github.com/haris-musa/excel-mcp-server/pull/404) |
+| **[T3 Code](https://github.com/pingdotgg/t3code)**<br>114k stars | On Windows, reverting an agent's changes could delete files outside the project. | [#66901](https://github.com/pingdotgg/t3code/pull/66901) |
+| **[Telegram for macOS](https://github.com/TelegramMessenger/telegram-macos)**<br>the official app | A forwarded message lost its price in a paid chat and its "every day" repeat, and a muted channel still rang. | [#4927](https://github.com/TelegramMessenger/telegram-macos/pull/4927) |
+| **[Excel MCP Server](https://github.com/haris-musa/excel-mcp-server)**<br>4.4k stars | Editing one cell rewrote the workbook's charts and broke them. | [#404](https://github.com/haris-musa/excel-mcp-server/pull/404) |
 
 More pull requests in review at Supabase, T3 Code, RAGFlow and Unstructured.
 
