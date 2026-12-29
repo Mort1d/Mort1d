@@ -27,7 +27,7 @@
     "repo": "infiniflow/ragflow",
     "name": "RAGFlow",
     "note": "96k stars",
-    "stars": 96000,
+    "stars": 97000,
     "merged": 1,
     "first": "2026-12-29T06:10:11Z"
   },
@@ -62,5 +62,13 @@
     "stars": 65000,
     "merged": 1,
     "first": "2026-12-29T12:27:24Z"
+  },
+  {
+    "repo": "GoogleChrome/lighthouse",
+    "name": "Lighthouse",
+    "note": "31k stars",
+    "stars": 31000,
+    "merged": 1,
+    "first": "2026-12-29T20:33:17Z"
   }
 ]
