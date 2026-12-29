@@ -15,6 +15,7 @@
   "nvm-sh/nvm": { "name": "nvm" },
   "gofiber/fiber": { "name": "Fiber" },
   "symfony/symfony": { "name": "Symfony" },
+  "twigphp/Twig": { "name": "Twig" },
   "redis/go-redis": { "name": "go-redis" },
   "nicolargo/glances": { "name": "Glances" },
   "roboflow/supervision": { "name": "supervision" },
