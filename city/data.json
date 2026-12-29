@@ -18,7 +18,7 @@
   {
     "repo": "pingdotgg/t3code",
     "name": "T3 Code",
-    "note": "116k stars",
+    "note": "117k stars",
     "stars": 120000,
     "merged": 3,
     "first": "2026-12-27T18:35:16Z"
@@ -70,5 +70,13 @@
     "stars": 31000,
     "merged": 1,
     "first": "2026-12-29T20:33:17Z"
+  },
+  {
+    "repo": "openai/codex-security",
+    "name": "OpenAI Codex Security",
+    "note": "14k stars",
+    "stars": 15000,
+    "merged": 1,
+    "first": "2026-12-29T23:07:55Z"
   }
 ]
