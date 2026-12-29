@@ -46,5 +46,13 @@
     "stars": 78000,
     "merged": 1,
     "first": "2026-12-29T09:10:06Z"
+  },
+  {
+    "repo": "gofiber/fiber",
+    "name": "Fiber",
+    "note": "41k stars",
+    "stars": 41000,
+    "merged": 1,
+    "first": "2026-12-29T10:05:36Z"
   }
 ]
