@@ -11,7 +11,7 @@
     "repo": "haris-musa/excel-mcp-server",
     "name": "Excel MCP Server",
     "note": "4.4k stars",
-    "stars": 4500,
+    "stars": 4400,
     "merged": 1,
     "first": "2026-12-27T07:44:07Z"
   },
@@ -54,5 +54,13 @@
     "stars": 41000,
     "merged": 1,
     "first": "2026-12-29T10:05:36Z"
+  },
+  {
+    "repo": "ultralytics/ultralytics",
+    "name": "Ultralytics YOLO",
+    "note": "64k stars",
+    "stars": 65000,
+    "merged": 1,
+    "first": "2026-12-29T12:27:24Z"
   }
 ]
