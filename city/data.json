@@ -22,5 +22,13 @@
     "stars": 120000,
     "merged": 3,
     "first": "2026-12-27T18:35:16Z"
+  },
+  {
+    "repo": "infiniflow/ragflow",
+    "name": "RAGFlow",
+    "note": "96k stars",
+    "stars": 96000,
+    "merged": 1,
+    "first": "2026-12-29T06:10:11Z"
   }
 ]
