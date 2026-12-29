@@ -1,0 +1,22 @@
+{
+  "pingdotgg/t3code": { "name": "T3 Code" },
+  "TelegramMessenger/telegram-macos": { "name": "Telegram for macOS", "note": "official app" },
+  "haris-musa/excel-mcp-server": { "name": "Excel MCP Server" },
+  "GoogleChrome/lighthouse": { "name": "Lighthouse", "full": "Google Lighthouse" },
+  "dbeaver/dbeaver": { "name": "DBeaver" },
+  "supabase/supabase": { "name": "Supabase" },
+  "infiniflow/ragflow": { "name": "RAGFlow" },
+  "Unstructured-IO/unstructured": { "name": "Unstructured" },
+  "ClickHouse/ClickHouse": { "name": "ClickHouse" },
+  "nestjs/nest": { "name": "NestJS" },
+  "ultralytics/ultralytics": { "name": "Ultralytics YOLO" },
+  "puppeteer/puppeteer": { "name": "Puppeteer" },
+  "openai/codex-security": { "name": "OpenAI Codex Security" },
+  "nvm-sh/nvm": { "name": "nvm" },
+  "gofiber/fiber": { "name": "Fiber" },
+  "symfony/symfony": { "name": "Symfony" },
+  "redis/go-redis": { "name": "go-redis" },
+  "nicolargo/glances": { "name": "Glances" },
+  "roboflow/supervision": { "name": "supervision" },
+  "markedjs/marked": { "name": "marked" }
+}

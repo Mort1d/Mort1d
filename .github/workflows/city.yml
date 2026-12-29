@@ -1,0 +1,33 @@
+name: City of merged pull requests
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['city/**', '.github/workflows/city.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city-${{ github.ref }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Ask GitHub and redraw
+        run: node city/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the picture if it changed
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets city/data.json README.md
+          git commit -m "Redraw the city"
+          git push

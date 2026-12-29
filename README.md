@@ -1,21 +1,55 @@
+<!-- Safari stutters on animated AVIF, so the HEIC lines hand it the WebP -->
+<a href="https://samurai-ai.dev">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+    <source media="(max-width: 640px)" type="image/heic" srcset="assets/hero-phone.webp">
+    <source media="(max-width: 640px)" type="image/avif" srcset="assets/hero-phone.avif">
+    <source media="(max-width: 640px)" srcset="assets/hero-phone.webp">
+    <source type="image/heic" srcset="assets/hero.webp">
+    <source type="image/avif" srcset="assets/hero.avif">
+    <img src="assets/hero.webp" width="100%" alt="A white steel samurai with burning eyes draws his katana, wrapped in red fire. His eyes reflect in the blade.">
+  </picture>
+</a>
+
 I build AI agents, Telegram bots and websites. In the past year I shipped more than ten products.
 
-[samurai-ai.dev](https://samurai-ai.dev) · [All my merged pull requests](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AMort1d+-user%3AMort1d)
+[samurai-ai.dev](https://samurai-ai.dev) · [All my merged pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMort1d+-user%3AMort1d&type=pullrequests)
 
 ## Merged in open source
 
-| Project | What was broken | Pull request |
-| --- | --- | --- |
-| **[T3 Code](https://github.com/pingdotgg/t3code)**<br>114k stars | On Windows, reverting an agent's changes could delete files outside the project. | [#66901](https://github.com/pingdotgg/t3code/pull/66901) |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | The Diff panel froze while an agent was running quick commands. | [#66910](https://github.com/pingdotgg/t3code/pull/66910) |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | The Windows app could not delete a worktree that held read-only files, such as a cloned repository. | [#67274](https://github.com/pingdotgg/t3code/pull/67274) |
-| **[Telegram for macOS](https://github.com/TelegramMessenger/telegram-macos)**<br>the official app | A forwarded message lost its price in a paid chat and its "every day" repeat, and a muted channel still rang. | [#4927](https://github.com/TelegramMessenger/telegram-macos/pull/4927) |
-| **[Excel MCP Server](https://github.com/haris-musa/excel-mcp-server)**<br>4.4k stars | Editing one cell rewrote the workbook's charts and broke them. | [#404](https://github.com/haris-musa/excel-mcp-server/pull/404) |
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMort1d+-user%3AMort1d&amp;type=pullrequests">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/city-phone-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/city-still.svg">
+    <source media="(max-width: 640px), (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/city-phone.svg">
+    <img src="assets/city.svg" width="100%" alt="A moonlit city at night. A small samurai runs over the roofs and cuts a block that says bug. Each tower is an open-source project that merged my code, and each red window is one merged pull request.">
+  </picture>
+</a>
 
-More pull requests in review at Supabase, T3 Code, RAGFlow and Unstructured.
+Each tower is a project that merged my code, and each red window is one merged pull request. The city redraws itself once a day.
+
+| Project | What was broken |
+| --- | --- |
+| **[T3 Code](https://github.com/pingdotgg/t3code)**<br><!-- stars pingdotgg/t3code -->115k stars<!-- end --> | On Windows, reverting an agent's changes could delete files outside the project. [#66901](https://github.com/pingdotgg/t3code/pull/66901)<br><br>The Diff panel froze while an agent was running quick commands. [#66910](https://github.com/pingdotgg/t3code/pull/66910)<br><br>The Windows app could not delete a worktree that held read-only files, such as a cloned repository. [#67274](https://github.com/pingdotgg/t3code/pull/67274) |
+| **[Telegram for macOS](https://github.com/TelegramMessenger/telegram-macos)**<br>the official app | A forwarded message lost its price in a paid chat and its "every day" repeat, and a muted channel still rang. [#4927](https://github.com/TelegramMessenger/telegram-macos/pull/4927) |
+| **[Excel MCP Server](https://github.com/haris-musa/excel-mcp-server)**<br><!-- stars haris-musa/excel-mcp-server -->4.4k stars<!-- end --> | Editing one cell rewrote the workbook's charts and broke them. [#404](https://github.com/haris-musa/excel-mcp-server/pull/404) |
+
+<!-- review -->
+
+More pull requests are in review at Supabase, T3 Code, RAGFlow, NestJS, Ultralytics YOLO, DBeaver and [4 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
+
+<!-- end review -->
 
 ## My own
 
-**[motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills)** — send your agent a link and ask for a video. It animates in code, writes the music and renders the MP4.
+**[motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills)**: send your agent a link and ask for a video. It animates in code, writes the music and renders the MP4.
 
-**Open-source contributions ↓**
+<a href="https://github.com/Mort1d/motion-graphics-skills">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion-still.webp">
+    <source type="image/heic" srcset="assets/motion.webp">
+    <source type="image/avif" srcset="assets/motion.avif">
+    <img src="assets/motion.webp" width="100%" alt="A short promo made by the skill. Big type slams in: Make it move. Every frame. Every beat.">
+  </picture>
+</a>
