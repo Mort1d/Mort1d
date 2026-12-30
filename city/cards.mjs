@@ -319,8 +319,8 @@ const SCENE = {
       keyframes('pill', T, [
         [0, 'opacity:1;transform:translate(0,0) rotate(0deg) scale(1)', 'hold'],
         [off, 'opacity:1;transform:translate(0,0) rotate(0deg) scale(1)', 'in'],
-        [off + 0.3, 'opacity:1;transform:translate(-14px,24px) rotate(-16deg) scale(1)', 'line'],
-        [off + 0.62, 'opacity:0;transform:translate(-26px,74px) rotate(-38deg) scale(.96)', 'hold'],
+        [off + 0.26, 'opacity:1;transform:translate(-9px,9px) rotate(-9deg) scale(1)', 'line'], // it is gone before it reaches the words,
+        [off + 0.46, 'opacity:0;transform:translate(-17px,17px) rotate(-15deg) scale(.88)', 'hold'],
         [back, 'opacity:0;transform:translate(0,0) rotate(0deg) scale(.3)', 'line'],
         [back + 0.14, 'opacity:1;transform:translate(0,0) rotate(0deg) scale(1.16)', 'both'],
         [back + 0.3, 'opacity:1;transform:translate(0,0) rotate(0deg) scale(.96)', 'both'],
@@ -338,7 +338,7 @@ const SCENE = {
       keyframes('ring', T, [
         [0, 'opacity:0;transform:scale(.5)', 'hold'],
         [back + 0.06, 'opacity:.9;transform:scale(.5)', 'out'],
-        [back + 0.8, 'opacity:0;transform:scale(1.5)', 'hold'],
+        [back + 0.8, 'opacity:0;transform:scale(1.28)', 'hold'],
         [T, 'opacity:0;transform:scale(.5)'],
       ]),
       keyframes('glint', T, [
