@@ -94,5 +94,13 @@
     "stars": 20000,
     "merged": 1,
     "first": "2026-12-30T03:44:46Z"
+  },
+  {
+    "repo": "JSQLParser/JSqlParser",
+    "name": "JSqlParser",
+    "note": "5.9k stars",
+    "stars": 6000,
+    "merged": 1,
+    "first": "2026-12-30T05:13:34Z"
   }
 ]
