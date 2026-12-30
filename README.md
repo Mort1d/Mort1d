@@ -12,11 +12,11 @@
   </picture>
 </a>
 
-I build AI agents, Telegram bots and websites. In the past year I shipped more than ten products.
+# I find bugs in open source and fix them
+
+OpenAI, Telegram, Google, NestJS, Symfony and other projects have merged my fixes.
 
 [samurai-ai.dev](https://samurai-ai.dev) · [All my merged pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMort1d+-user%3AMort1d&type=pullrequests)
-
-## Merged in open source
 
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMort1d+-user%3AMort1d&amp;type=pullrequests">
   <picture>
@@ -28,6 +28,10 @@ I build AI agents, Telegram bots and websites. In the past year I shipped more t
 </a>
 
 Each tower is a project that merged my code, and each red window is one merged pull request. The city redraws itself once a day.
+
+<details>
+<summary><b>Show every fix and what was broken</b></summary>
+<br>
 
 | Project | What was broken |
 | --- | --- |
@@ -54,13 +58,17 @@ Each tower is a project that merged my code, and each red window is one merged p
 | **[Tabularis](https://github.com/TabularisDB/tabularis)**<br><!-- stars TabularisDB/tabularis -->5.8k stars<!-- end --> | A SQLite or MySQL database restored from a dump came back without its triggers. [#2214](https://github.com/TabularisDB/tabularis/pull/2214) |
 | **[Excel MCP Server](https://github.com/haris-musa/excel-mcp-server)**<br><!-- stars haris-musa/excel-mcp-server -->4.4k stars<!-- end --> | Editing one cell rewrote the workbook's charts and broke them. [#404](https://github.com/haris-musa/excel-mcp-server/pull/404)<br><br>A workbook with a button linked to another sheet no longer opened in Excel after an edit. [#451](https://github.com/haris-musa/excel-mcp-server/pull/451)<br><br>Pictures vanished or lost their look after any edit. [#452](https://github.com/haris-musa/excel-mcp-server/pull/452)<br><br>A macro-enabled workbook with a button no longer opened after an edit. [#454](https://github.com/haris-musa/excel-mcp-server/pull/454)<br><br>Editing a workbook deleted charts that sat next to certain shapes or picture effects. [#455](https://github.com/haris-musa/excel-mcp-server/pull/455)<br><br>Any edit reset the size, colours, fonts and pictures of every cell note in the workbook. [#457](https://github.com/haris-musa/excel-mcp-server/pull/457) |
 
+</details>
+
 <!-- review -->
 
 More pull requests are in review at MoneyPrinterTurbo, claude-mem, Supabase, T3 Code, nvm, Puppeteer and [30 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
 
 <!-- end review -->
 
-## My own
+## What I build
+
+I build AI agents, Telegram bots and websites. In the past year I shipped more than ten products.
 
 **[motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills)**: send your agent a link and ask for a video. It animates in code, writes the music and renders the MP4.
 
