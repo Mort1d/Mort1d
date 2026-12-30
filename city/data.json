@@ -174,5 +174,21 @@
     "stars": 6800,
     "merged": 1,
     "first": "2026-12-30T15:31:58Z"
+  },
+  {
+    "repo": "spencermountain/compromise",
+    "name": "compromise",
+    "note": "12k stars",
+    "stars": 12000,
+    "merged": 1,
+    "first": "2026-12-30T17:36:11Z"
+  },
+  {
+    "repo": "google/go-cloud",
+    "name": "Go CDK",
+    "note": "9.9k stars",
+    "stars": 9900,
+    "merged": 1,
+    "first": "2026-12-30T18:08:49Z"
   }
 ]
