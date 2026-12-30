@@ -34,5 +34,6 @@
   "thedotmack/claude-mem": { "name": "claude-mem" },
   "PHPMailer/PHPMailer": { "name": "PHPMailer" },
   "dolanmiu/docx": { "name": "docx" },
-  "TabularisDB/tabularis": { "name": "Tabularis" }
+  "TabularisDB/tabularis": { "name": "Tabularis" },
+  "chidiwilliams/buzz": { "name": "Buzz" }
 }
