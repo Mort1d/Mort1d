@@ -36,5 +36,6 @@
   "dolanmiu/docx": { "name": "docx" },
   "TabularisDB/tabularis": { "name": "Tabularis" },
   "chidiwilliams/buzz": { "name": "Buzz" },
-  "orval-labs/orval": { "name": "Orval" }
+  "orval-labs/orval": { "name": "Orval" },
+  "spencermountain/compromise": { "name": "compromise" }
 }
