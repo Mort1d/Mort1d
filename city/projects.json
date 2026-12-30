@@ -35,5 +35,6 @@
   "PHPMailer/PHPMailer": { "name": "PHPMailer" },
   "dolanmiu/docx": { "name": "docx" },
   "TabularisDB/tabularis": { "name": "Tabularis" },
-  "chidiwilliams/buzz": { "name": "Buzz" }
+  "chidiwilliams/buzz": { "name": "Buzz" },
+  "orval-labs/orval": { "name": "Orval" }
 }
