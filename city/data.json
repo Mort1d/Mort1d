@@ -110,5 +110,13 @@
     "stars": 33000,
     "merged": 1,
     "first": "2026-12-30T10:05:51Z"
+  },
+  {
+    "repo": "thedotmack/claude-mem",
+    "name": "claude-mem",
+    "note": "124k stars",
+    "stars": 120000,
+    "merged": 1,
+    "first": "2026-12-30T13:21:50Z"
   }
 ]
