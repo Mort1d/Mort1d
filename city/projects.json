@@ -19,5 +19,15 @@
   "redis/go-redis": { "name": "go-redis" },
   "nicolargo/glances": { "name": "Glances" },
   "roboflow/supervision": { "name": "supervision" },
-  "markedjs/marked": { "name": "marked" }
+  "markedjs/marked": { "name": "marked" },
+  "zxing/zxing": {"name": "ZXing"},
+  "grpc-ecosystem/grpc-gateway": {"name": "grpc-gateway"},
+  "google/go-cloud": {"name": "Go CDK", "full": "Google Go CDK"},
+  "JSQLParser/JSqlParser": {"name": "JSqlParser"},
+  "jimp-dev/jimp": {"name": "Jimp"},
+  "schollz/croc": {"name": "croc"},
+  "rhaiscript/rhai": {"name": "Rhai"},
+  "h2database/h2database": {"name": "H2 Database"},
+  "psf/black": {"name": "Black"},
+  "coturn/coturn": {"name": "coturn"}
 }
