@@ -153,7 +153,12 @@ const SCENE = {
             [0.31 + i * 0.05, 'opacity:0', 'hold'],
             [0.62, 'opacity:1'],
           ]),
-          `.ok${i}{animation:ok${i} ${T}s infinite}.bad${i}{animation:bad${i} ${T}s infinite}.fa${i}{animation:flick${i} .62s infinite}`
+          keyframes(`flock${i}`, 0.62, [
+            [0, 'opacity:0', 'hold'],
+            [0.31 + i * 0.05, 'opacity:1', 'hold'],
+            [0.62, 'opacity:0'],
+          ]),
+          `.ok${i}{animation:ok${i} ${T}s infinite}.bad${i}{animation:bad${i} ${T}s infinite}.fa${i}{animation:flick${i} .62s infinite}.fb${i}{animation:flock${i} .62s infinite}`
         );
         const chevron = `<path d="M${x + 216} ${cy - 4.5}l4.5 4.5-4.5 4.5" fill="none" stroke="#e8ecff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${i ? '' : ' class="turn" transform="rotate(90 ' + (x + 218.25) + ' ' + cy + ')"'}/>`;
         const bad = [line(), line()];
@@ -172,7 +177,7 @@ const SCENE = {
                     `<circle cx="${x + a + 5}" cy="${cy + 24.5}" r="4.6" fill="${f}"/><rect x="${x + a + 15}" y="${cy + 21.5}" width="${w}" height="6" rx="3" fill="#cfd8ff" opacity=".78"/>`
                 )
                 .join('')}</g>`
-        }<use href="#shield" x="${x + 9}" y="${cy - 13}"/><g class="ok${i}"><path d="M${x + 16.7} ${cy - 0.3}l3 3 5.2-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="${x + 43}" y="${cy - 4}" width="${w}" height="8" rx="4" fill="#eef1ff"/>${chevron}</g><g class="bad${i}" opacity="0"><g class="fa${i}">${write(bad[0], x + 43, cy + 5.5, '#e4e8ff')}</g><g opacity=".5">${write(bad[1], x + 43, cy + 5.5, '#aab4f0')}</g></g></g>`;
+        }<use href="#shield" x="${x + 9}" y="${cy - 13}"/><g class="ok${i}"><path d="M${x + 16.7} ${cy - 0.3}l3 3 5.2-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="${x + 43}" y="${cy - 4}" width="${w}" height="8" rx="4" fill="#eef1ff"/>${chevron}</g><g class="bad${i}" opacity="0"><g class="fa${i}">${write(bad[0], x + 43, cy + 5.5, '#e4e8ff')}</g><g class="fb${i}" opacity="0">${write(bad[1], x + 43, cy + 5.5, '#e4e8ff')}</g></g></g>`;
       });
     return {
       css: css.join(''),
