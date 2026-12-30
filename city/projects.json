@@ -29,5 +29,6 @@
   "rhaiscript/rhai": {"name": "Rhai"},
   "h2database/h2database": {"name": "H2 Database"},
   "psf/black": {"name": "Black"},
-  "coturn/coturn": {"name": "coturn"}
+  "coturn/coturn": {"name": "coturn"},
+  "filamentphp/filament": { "name": "Filament" }
 }
