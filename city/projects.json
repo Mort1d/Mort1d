@@ -30,5 +30,6 @@
   "h2database/h2database": {"name": "H2 Database"},
   "psf/black": {"name": "Black"},
   "coturn/coturn": {"name": "coturn"},
-  "filamentphp/filament": { "name": "Filament" }
+  "filamentphp/filament": { "name": "Filament" },
+  "thedotmack/claude-mem": { "name": "claude-mem" }
 }
