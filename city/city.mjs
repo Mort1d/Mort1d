@@ -88,7 +88,7 @@ function outline(key, str, size) {
 }
 /** Neon: the letters are bone white, the halo is three strokes. Blur filters would be redrawn on every frame */
 const small = (o, x, y) =>
-  `<path transform="matrix(${n(o.k, 4)} 0 0 ${n(-o.k, 4)} ${n(x, 2)} ${n(y, 2)})" d="${o.d}" fill="#aab1bf"/>`;
+  `<path transform="matrix(${n(o.k, 4)} 0 0 ${n(-o.k, 4)} ${n(x, 2)} ${n(y, 2)})" d="${o.d}" fill="#c9d1e0"/>`;
 const neon = (o, x, y) =>
   `<g transform="matrix(${n(o.k, 4)} 0 0 ${n(-o.k, 4)} ${n(x, 2)} ${n(
     y,
@@ -129,8 +129,8 @@ function sign(t) {
       if (!best || score > best.score) best = { o, size, score };
       break;
     }
-  const wide = outline('text', t.note, 10.5),
-    b = wide.w > room ? outline('text', t.note, (10.5 * room) / wide.w) : wide,
+  const wide = outline('text', t.note, 11.6),
+    b = wide.w > room ? outline('text', t.note, (11.6 * room) / wide.w) : wide,
     step = best.size * 0.92,
     head = logo ? TILE + 5 : 3,
     tall = Math.max(6 + head + best.o.length * step + 14, 82), // without a logo the board is as tall as the others
@@ -1171,7 +1171,7 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>Projects that merged my code, one lit window for every merged pull request: ${esc(
       names
-    )}</title><defs>${defs.join('')}</defs>${out.join('')}</svg>\n`,
+    )}</title><defs>${defs.join('')}<clipPath id="frame"><rect width="${W}" height="${H}" rx="${kind === 'phone' ? 24 : 22}"/></clipPath></defs><g clip-path="url(#frame)">${out.join('')}</g></svg>\n`,
     info: { seconds: T, towers, frames, events: way.events, ring, hit },
   };
 }

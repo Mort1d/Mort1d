@@ -149,7 +149,7 @@ const row = (o) => {
   }](${home})**<br>${o.note} | ${done.join('<br>')} |`;
 };
 const list = `<details>
-<summary><picture><source media="${CALM}" srcset="assets/button-phone-still.svg" width="93%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/button-still.svg" width="97%"><source media="${PHONE}" srcset="assets/button-phone.svg" width="93%"><img src="assets/button.svg" width="97%" align="middle" alt="Show all ${total} fixes"></picture></summary>
+<summary><picture><source media="${CALM}" srcset="assets/button-phone-still.svg" width="94.5%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/button-still.svg" width="98%"><source media="${PHONE}" srcset="assets/button-phone.svg" width="94.5%"><img src="assets/button.svg" width="98%" align="middle" alt="Show all ${total} fixes"></picture></summary>
 <br>
 
 | Project | What was broken |

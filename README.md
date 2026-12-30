@@ -31,7 +31,7 @@ Each sign is a project, each red window is a fix it merged. The street repaints 
 
 <!-- fixes -->
 <details>
-<summary><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/button-phone-still.svg" width="93%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/button-still.svg" width="97%"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/button-phone.svg" width="93%"><img src="assets/button.svg" width="97%" align="middle" alt="Show all 38 fixes"></picture></summary>
+<summary><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/button-phone-still.svg" width="94.5%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/button-still.svg" width="98%"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 900px) and (min-height: 600px)" srcset="assets/button-phone.svg" width="94.5%"><img src="assets/button.svg" width="98%" align="middle" alt="Show all 38 fixes"></picture></summary>
 <br>
 
 | Project | What was broken |
