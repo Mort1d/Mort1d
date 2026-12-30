@@ -102,5 +102,13 @@
     "stars": 6000,
     "merged": 1,
     "first": "2026-12-30T05:13:34Z"
+  },
+  {
+    "repo": "filamentphp/filament",
+    "name": "Filament",
+    "note": "32k stars",
+    "stars": 33000,
+    "merged": 1,
+    "first": "2026-12-30T10:05:51Z"
   }
 ]
