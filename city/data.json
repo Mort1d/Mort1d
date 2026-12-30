@@ -5,7 +5,12 @@
     "note": "official app",
     "stars": 310,
     "merged": 1,
-    "first": "2026-12-27T06:58:51Z"
+    "first": "2026-12-27T06:58:51Z",
+    "pulls": [
+      {
+        "number": 4927
+      }
+    ]
   },
   {
     "repo": "haris-musa/excel-mcp-server",
@@ -13,7 +18,27 @@
     "note": "4.4k stars",
     "stars": 4500,
     "merged": 6,
-    "first": "2026-12-27T07:44:07Z"
+    "first": "2026-12-27T07:44:07Z",
+    "pulls": [
+      {
+        "number": 404
+      },
+      {
+        "number": 451
+      },
+      {
+        "number": 452
+      },
+      {
+        "number": 454
+      },
+      {
+        "number": 455
+      },
+      {
+        "number": 457
+      }
+    ]
   },
   {
     "repo": "pingdotgg/t3code",
@@ -21,7 +46,18 @@
     "note": "118k stars",
     "stars": 120000,
     "merged": 3,
-    "first": "2026-12-27T18:35:16Z"
+    "first": "2026-12-27T18:35:16Z",
+    "pulls": [
+      {
+        "number": 66901
+      },
+      {
+        "number": 66910
+      },
+      {
+        "number": 67274
+      }
+    ]
   },
   {
     "repo": "infiniflow/ragflow",
@@ -29,7 +65,12 @@
     "note": "97k stars",
     "stars": 97000,
     "merged": 1,
-    "first": "2026-12-29T06:10:11Z"
+    "first": "2026-12-29T06:10:11Z",
+    "pulls": [
+      {
+        "number": 24275
+      }
+    ]
   },
   {
     "repo": "symfony/symfony",
@@ -37,7 +78,15 @@
     "note": "31k stars",
     "stars": 32000,
     "merged": 2,
-    "first": "2026-12-29T06:11:15Z"
+    "first": "2026-12-29T06:11:15Z",
+    "pulls": [
+      {
+        "number": 70822
+      },
+      {
+        "number": 71030
+      }
+    ]
   },
   {
     "repo": "nestjs/nest",
@@ -45,7 +94,15 @@
     "note": "77k stars",
     "stars": 78000,
     "merged": 2,
-    "first": "2026-12-29T09:10:06Z"
+    "first": "2026-12-29T09:10:06Z",
+    "pulls": [
+      {
+        "number": 19120
+      },
+      {
+        "number": 19141
+      }
+    ]
   },
   {
     "repo": "gofiber/fiber",
@@ -53,7 +110,12 @@
     "note": "41k stars",
     "stars": 41000,
     "merged": 1,
-    "first": "2026-12-29T10:05:36Z"
+    "first": "2026-12-29T10:05:36Z",
+    "pulls": [
+      {
+        "number": 5286
+      }
+    ]
   },
   {
     "repo": "ultralytics/ultralytics",
@@ -61,7 +123,18 @@
     "note": "64k stars",
     "stars": 65000,
     "merged": 3,
-    "first": "2026-12-29T12:27:24Z"
+    "first": "2026-12-29T12:27:24Z",
+    "pulls": [
+      {
+        "number": 28070
+      },
+      {
+        "number": 28087
+      },
+      {
+        "number": 28093
+      }
+    ]
   },
   {
     "repo": "GoogleChrome/lighthouse",
@@ -69,7 +142,12 @@
     "note": "31k stars",
     "stars": 31000,
     "merged": 1,
-    "first": "2026-12-29T20:33:17Z"
+    "first": "2026-12-29T20:33:17Z",
+    "pulls": [
+      {
+        "number": 17777
+      }
+    ]
   },
   {
     "repo": "openai/codex-security",
@@ -77,7 +155,12 @@
     "note": "14k stars",
     "stars": 15000,
     "merged": 1,
-    "first": "2026-12-29T23:07:55Z"
+    "first": "2026-12-29T23:07:55Z",
+    "pulls": [
+      {
+        "number": 4504
+      }
+    ]
   },
   {
     "repo": "zxing/zxing",
@@ -85,7 +168,12 @@
     "note": "34k stars",
     "stars": 34000,
     "merged": 1,
-    "first": "2026-12-30T02:50:32Z"
+    "first": "2026-12-30T02:50:32Z",
+    "pulls": [
+      {
+        "number": 2245
+      }
+    ]
   },
   {
     "repo": "grpc-ecosystem/grpc-gateway",
@@ -93,7 +181,12 @@
     "note": "20k stars",
     "stars": 20000,
     "merged": 1,
-    "first": "2026-12-30T03:44:46Z"
+    "first": "2026-12-30T03:44:46Z",
+    "pulls": [
+      {
+        "number": 7955
+      }
+    ]
   },
   {
     "repo": "JSQLParser/JSqlParser",
@@ -101,7 +194,12 @@
     "note": "5.9k stars",
     "stars": 6000,
     "merged": 1,
-    "first": "2026-12-30T05:13:34Z"
+    "first": "2026-12-30T05:13:34Z",
+    "pulls": [
+      {
+        "number": 3083
+      }
+    ]
   },
   {
     "repo": "filamentphp/filament",
@@ -109,7 +207,12 @@
     "note": "32k stars",
     "stars": 33000,
     "merged": 1,
-    "first": "2026-12-30T10:05:51Z"
+    "first": "2026-12-30T10:05:51Z",
+    "pulls": [
+      {
+        "number": 21612
+      }
+    ]
   },
   {
     "repo": "thedotmack/claude-mem",
@@ -117,7 +220,12 @@
     "note": "124k stars",
     "stars": 120000,
     "merged": 1,
-    "first": "2026-12-30T13:21:50Z"
+    "first": "2026-12-30T13:21:50Z",
+    "pulls": [
+      {
+        "number": 8557
+      }
+    ]
   },
   {
     "repo": "rhaiscript/rhai",
@@ -125,7 +233,12 @@
     "note": "5.9k stars",
     "stars": 5900,
     "merged": 1,
-    "first": "2026-12-30T13:28:07Z"
+    "first": "2026-12-30T13:28:07Z",
+    "pulls": [
+      {
+        "number": 1310
+      }
+    ]
   },
   {
     "repo": "PHPMailer/PHPMailer",
@@ -133,7 +246,12 @@
     "note": "22k stars",
     "stars": 22000,
     "merged": 1,
-    "first": "2026-12-30T13:47:33Z"
+    "first": "2026-12-30T13:47:33Z",
+    "pulls": [
+      {
+        "number": 3461
+      }
+    ]
   },
   {
     "repo": "dolanmiu/docx",
@@ -141,7 +259,21 @@
     "note": "6.0k stars",
     "stars": 6000,
     "merged": 4,
-    "first": "2026-12-30T14:11:00Z"
+    "first": "2026-12-30T14:11:00Z",
+    "pulls": [
+      {
+        "number": 4143
+      },
+      {
+        "number": 4145
+      },
+      {
+        "number": 4149
+      },
+      {
+        "number": 4154
+      }
+    ]
   },
   {
     "repo": "nicolargo/glances",
@@ -149,7 +281,12 @@
     "note": "34k stars",
     "stars": 34000,
     "merged": 1,
-    "first": "2026-12-30T14:24:08Z"
+    "first": "2026-12-30T14:24:08Z",
+    "pulls": [
+      {
+        "number": 4050
+      }
+    ]
   },
   {
     "repo": "TabularisDB/tabularis",
@@ -157,7 +294,12 @@
     "note": "5.8k stars",
     "stars": 5900,
     "merged": 1,
-    "first": "2026-12-30T14:47:59Z"
+    "first": "2026-12-30T14:47:59Z",
+    "pulls": [
+      {
+        "number": 2214
+      }
+    ]
   },
   {
     "repo": "chidiwilliams/buzz",
@@ -165,7 +307,12 @@
     "note": "23k stars",
     "stars": 24000,
     "merged": 1,
-    "first": "2026-12-30T14:59:13Z"
+    "first": "2026-12-30T14:59:13Z",
+    "pulls": [
+      {
+        "number": 1815
+      }
+    ]
   },
   {
     "repo": "orval-labs/orval",
@@ -173,7 +320,12 @@
     "note": "6.7k stars",
     "stars": 6800,
     "merged": 1,
-    "first": "2026-12-30T15:31:58Z"
+    "first": "2026-12-30T15:31:58Z",
+    "pulls": [
+      {
+        "number": 5145
+      }
+    ]
   },
   {
     "repo": "spencermountain/compromise",
@@ -181,7 +333,12 @@
     "note": "12k stars",
     "stars": 12000,
     "merged": 1,
-    "first": "2026-12-30T17:36:11Z"
+    "first": "2026-12-30T17:36:11Z",
+    "pulls": [
+      {
+        "number": 1477
+      }
+    ]
   },
   {
     "repo": "google/go-cloud",
@@ -189,6 +346,11 @@
     "note": "9.9k stars",
     "stars": 9900,
     "merged": 1,
-    "first": "2026-12-30T18:08:49Z"
+    "first": "2026-12-30T18:08:49Z",
+    "pulls": [
+      {
+        "number": 3950
+      }
+    ]
   }
 ]

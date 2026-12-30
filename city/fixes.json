@@ -1,0 +1,88 @@
+{
+  "thedotmack/claude-mem": {
+    "8557": "Keys in colored terminal output, such as `grep --color=always`, were saved in clear text and sent to the model."
+  },
+  "pingdotgg/t3code": {
+    "66901": "On Windows, reverting an agent's changes could delete files outside the project.",
+    "66910": "The Diff panel froze while an agent was running quick commands.",
+    "67274": "The Windows app could not delete a worktree that held read-only files, such as a cloned repository."
+  },
+  "infiniflow/ragflow": {
+    "24275": "Russian, Greek, Arabic and Hebrew text files in older encodings came out as gibberish."
+  },
+  "nestjs/nest": {
+    "19120": "A Kafka microservice crashed on its first start if its topics did not exist yet.",
+    "19141": "During a rolling update, every request with a new Kafka pattern failed until the old instances were gone."
+  },
+  "ultralytics/ultralytics": {
+    "28070": "Training could overwrite or delete depth maps and other `.npy` files that were stored next to the images.",
+    "28087": "Two runs could save to the same folder, so a second training silently replaced the best model of the first.",
+    "28093": "All user settings were lost when the settings file could not be read."
+  },
+  "gofiber/fiber": {
+    "5286": "An upload over the size limit ended in a network error instead of a clear 413 answer."
+  },
+  "zxing/zxing": {
+    "2245": "Compact QR codes with emoji failed at random when a server created them on several threads."
+  },
+  "nicolargo/glances": {
+    "4050": "On Windows, the process list took over 10 seconds to refresh and kept half a CPU core busy."
+  },
+  "filamentphp/filament": {
+    "21612": "Saving a record could drop its uploaded files if the storage was unreachable when the form opened."
+  },
+  "symfony/symfony": {
+    "70822": "On Windows, a site answered with a 500 when several requests arrived right after a file was edited.",
+    "71030": "On Windows, the cache could return a wrong value or end in a 500 while another process was writing it."
+  },
+  "GoogleChrome/lighthouse": {
+    "17777": "Performance audits crashed or undercounted blocking time when a page's main frame moved to another process."
+  },
+  "chidiwilliams/buzz": {
+    "1815": "A file that was stopped in the queue and started again was transcribed twice, so every line was in the transcript twice."
+  },
+  "PHPMailer/PHPMailer": {
+    "3461": "After the mail server refused one message, every later message in the same loop failed too."
+  },
+  "grpc-ecosystem/grpc-gateway": {
+    "7955": "A client that sent a malformed message to a streaming endpoint got \"context canceled\" instead of a 400 with the reason."
+  },
+  "openai/codex-security": {
+    "4504": "Saved security scans became unreadable when Git could not identify the checkout, for example with no Git installed or a worktree detached from its main repo."
+  },
+  "TelegramMessenger/telegram-macos": {
+    "4927": "A forwarded message lost its price in a paid chat and its \"every day\" repeat, and a muted channel still rang."
+  },
+  "orval-labs/orval": {
+    "5145": "A pattern ending with a slash, such as `^https:\\/\\/`, made the generated Zod file crash on import."
+  },
+  "dolanmiu/docx": {
+    "4143": "Word could not open a document made from a template if a repeated table row had a footnote or a comment.",
+    "4145": "A file attached to a comment was lost if the comment was on several places in the document.",
+    "4149": "Word could not open the document if a repeated table row had a chart.",
+    "4154": "Word could not open a new document with the same chart in two places."
+  },
+  "JSQLParser/JSqlParser": {
+    "3083": "Parsing and printing back an Oracle hierarchical query silently dropped `PRIOR`, so the query could return different rows."
+  },
+  "rhaiscript/rhai": {
+    "1310": "Two scripts that import each other crashed the whole host program, even with the module limit set."
+  },
+  "TabularisDB/tabularis": {
+    "2214": "A SQLite or MySQL database restored from a dump came back without its triggers."
+  },
+  "haris-musa/excel-mcp-server": {
+    "404": "Editing one cell rewrote the workbook's charts and broke them.",
+    "451": "A workbook with a button linked to another sheet no longer opened in Excel after an edit.",
+    "452": "Pictures vanished or lost their look after any edit.",
+    "454": "A macro-enabled workbook with a button no longer opened after an edit.",
+    "455": "Editing a workbook deleted charts that sat next to certain shapes or picture effects.",
+    "457": "Any edit reset the size, colours, fonts and pictures of every cell note in the workbook."
+  },
+  "spencermountain/compromise": {
+    "1477": "Making a noun plural or singular lost its quotes, brackets and hyphens, so `the check-in desk` became `the check in desks`."
+  },
+  "google/go-cloud": {
+    "3950": "If Kafka deleted old messages before a slow reader got to them, the subscription silently stopped receiving anything from that partition."
+  }
+}
