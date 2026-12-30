@@ -31,5 +31,6 @@
   "psf/black": {"name": "Black"},
   "coturn/coturn": {"name": "coturn"},
   "filamentphp/filament": { "name": "Filament" },
-  "thedotmack/claude-mem": { "name": "claude-mem" }
+  "thedotmack/claude-mem": { "name": "claude-mem" },
+  "PHPMailer/PHPMailer": { "name": "PHPMailer" }
 }
