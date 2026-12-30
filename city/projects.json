@@ -32,5 +32,6 @@
   "coturn/coturn": {"name": "coturn"},
   "filamentphp/filament": { "name": "Filament" },
   "thedotmack/claude-mem": { "name": "claude-mem" },
-  "PHPMailer/PHPMailer": { "name": "PHPMailer" }
+  "PHPMailer/PHPMailer": { "name": "PHPMailer" },
+  "dolanmiu/docx": { "name": "docx" }
 }
