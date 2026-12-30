@@ -86,5 +86,13 @@
     "stars": 34000,
     "merged": 1,
     "first": "2026-12-30T02:50:32Z"
+  },
+  {
+    "repo": "grpc-ecosystem/grpc-gateway",
+    "name": "grpc-gateway",
+    "note": "20k stars",
+    "stars": 20000,
+    "merged": 1,
+    "first": "2026-12-30T03:44:46Z"
   }
 ]
