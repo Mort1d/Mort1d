@@ -44,7 +44,7 @@ Each tower is a project that merged my code, and each red window is one merged p
 
 <!-- review -->
 
-More pull requests are in review at Supabase, T3 Code, nvm, Puppeteer, NestJS, DBeaver and [7 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
+More pull requests are in review at Supabase, T3 Code, nvm, Puppeteer, NestJS, DBeaver and [9 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
 
 <!-- end review -->
 
