@@ -142,5 +142,13 @@
     "stars": 6000,
     "merged": 1,
     "first": "2026-12-30T14:11:00Z"
+  },
+  {
+    "repo": "nicolargo/glances",
+    "name": "Glances",
+    "note": "34k stars",
+    "stars": 34000,
+    "merged": 1,
+    "first": "2026-12-30T14:24:08Z"
   }
 ]

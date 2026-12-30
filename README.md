@@ -53,7 +53,7 @@ Each tower is a project that merged my code, and each red window is one merged p
 
 <!-- review -->
 
-More pull requests are in review at MoneyPrinterTurbo, Supabase, T3 Code, nvm, Puppeteer, Memos and [30 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
+More pull requests are in review at MoneyPrinterTurbo, Supabase, T3 Code, nvm, Puppeteer, Memos and [31 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
 
 <!-- end review -->
 
