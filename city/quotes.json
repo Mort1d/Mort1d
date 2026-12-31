@@ -1,0 +1,30 @@
+[
+  {
+    "id": "quote-ultralytics",
+    "repo": "ultralytics/ultralytics",
+    "name": "Glenn Jocher",
+    "text": "Thanks @Mort1d, this was a real way to lose data.",
+    "url": "https://github.com/ultralytics/ultralytics/pull/28070#issuecomment-8185448945"
+  },
+  {
+    "id": "quote-zxing",
+    "repo": "zxing/zxing",
+    "name": "Sean Owen",
+    "text": "Good catch and clean fix.",
+    "url": "https://github.com/zxing/zxing/pull/2245#pullrequestreview-6554087773"
+  },
+  {
+    "id": "quote-docx",
+    "repo": "dolanmiu/docx",
+    "name": "Dolan Miu",
+    "text": "Thank you @Mort1d, this is excellent work: a clear cause, copies that match what Word itself does…",
+    "url": "https://github.com/dolanmiu/docx/pull/4143#pullrequestreview-6561407132"
+  },
+  {
+    "id": "quote-tabularis",
+    "repo": "TabularisDB/tabularis",
+    "name": "Andrea Debernardi",
+    "text": "…great first PR. The reproduction in the description made the problem obvious right away…",
+    "url": "https://github.com/TabularisDB/tabularis/pull/2214#pullrequestreview-6561423549"
+  }
+]

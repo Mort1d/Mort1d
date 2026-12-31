@@ -1,0 +1,13 @@
+{
+  "about": "The order of the wall: names everybody knows first, then by stars",
+  "first": [
+    "openai/codex-security",
+    "TelegramMessenger/telegram-macos",
+    "GoogleChrome/lighthouse",
+    "google/go-cloud",
+    "vuejs/language-tools",
+    "nestjs/nest",
+    "symfony/symfony",
+    "psf/black"
+  ]
+}
