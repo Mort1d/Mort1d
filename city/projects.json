@@ -41,5 +41,6 @@
   "danielgatis/rembg": {"name": "rembg", "logo": "rembg", "size": [95, 96], "color": "#2fb0ff"},
   "vuejs/language-tools": {"name": "Vue language tools", "logo": "vue", "size": [96, 83], "color": "#42d392", "sign": "Vue", "brand": "Vue", "product": "language tools"},
   "usememos/memos": {"name": "Memos", "logo": "memos", "size": [96, 96], "color": "#a9cdb6", "plate": "#b9c9ba"},
-  "pypa/pipenv": {"name": "Pipenv", "color": "#ffd166"}
+  "pypa/pipenv": {"name": "Pipenv", "color": "#ffd166"},
+  "SVG-Edit/svgedit": {"name": "SVG-Edit", "logo": "svgedit", "size": [90, 96], "color": "#f8ba00"}
 }

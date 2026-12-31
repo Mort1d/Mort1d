@@ -29,6 +29,7 @@ Each file is the project's own icon, resized. Shapes and colours are not changed
 | `black.webp` | psf/black | `docs/_static/logo2.png` | MIT |
 | `rembg.webp` | danielgatis/rembg | `docs/images/logo.png`, the picture without the word next to it | MIT |
 | `memos.webp` | usememos/memos | `web/public/logo.webp` | MIT |
+| `svgedit.webp` | SVG-Edit/svgedit | `src/editor/images/logo.svg` | MIT |
 
 Symfony has a sign without a logo: [symfony.com/trademark](https://symfony.com/trademark) asks for a written permission.
 

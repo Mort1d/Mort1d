@@ -101,5 +101,8 @@
   },
   "pypa/pipenv": {
     "7160": "Adding a development package could lock a version that did not work with the packages already locked for production."
+  },
+  "SVG-Edit/svgedit": {
+    "1575": "Dragging a whole drawing moved the linked copies and the text on its paths twice as far as everything else."
   }
 }
