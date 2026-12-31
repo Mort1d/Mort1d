@@ -423,5 +423,18 @@
         "number": 7160
       }
     ]
+  },
+  {
+    "repo": "SVG-Edit/svgedit",
+    "name": "SVG-Edit",
+    "note": "7.9k stars",
+    "stars": 7900,
+    "merged": 1,
+    "first": "2026-12-31T18:51:53Z",
+    "pulls": [
+      {
+        "number": 1575
+      }
+    ]
   }
 ]
