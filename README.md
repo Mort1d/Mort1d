@@ -68,7 +68,7 @@ The same list in [GitHub search](https://github.com/search?q=is%3Apr+is%3Amerged
 
 <!-- review -->
 
-More pull requests are in review at MoneyPrinterTurbo, claude-mem, Supabase, T3 Code, nvm, Puppeteer and [29 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
+More pull requests are in review at MoneyPrinterTurbo, Supabase, T3 Code, nvm, Puppeteer, DBeaver and [22 more](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AMort1d+-user%3AMort1d&type=pullrequests).
 
 <!-- end review -->
 
