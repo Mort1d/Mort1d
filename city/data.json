@@ -92,7 +92,7 @@
     "name": "grpc-gateway",
     "note": "20k stars",
     "stars": 20000,
-    "merged": 1,
+    "merged": 2,
     "first": "2026-12-30T03:44:46Z"
   },
   {
@@ -116,7 +116,7 @@
     "name": "claude-mem",
     "note": "124k stars",
     "stars": 120000,
-    "merged": 1,
+    "merged": 2,
     "first": "2026-12-30T13:21:50Z"
   },
   {
@@ -190,5 +190,45 @@
     "stars": 9900,
     "merged": 1,
     "first": "2026-12-30T18:08:49Z"
+  },
+  {
+    "repo": "psf/black",
+    "name": "Black",
+    "note": "42k stars",
+    "stars": 42000,
+    "merged": 1,
+    "first": "2026-12-30T21:03:02Z"
+  },
+  {
+    "repo": "danielgatis/rembg",
+    "name": "Rembg",
+    "note": "26k stars",
+    "stars": 27000,
+    "merged": 1,
+    "first": "2026-12-30T23:02:37Z"
+  },
+  {
+    "repo": "vuejs/language-tools",
+    "name": "Language Tools",
+    "note": "6.7k stars",
+    "stars": 6800,
+    "merged": 1,
+    "first": "2026-12-31T01:51:30Z"
+  },
+  {
+    "repo": "usememos/memos",
+    "name": "Memos",
+    "note": "65k stars",
+    "stars": 65000,
+    "merged": 1,
+    "first": "2026-12-31T02:32:58Z"
+  },
+  {
+    "repo": "pypa/pipenv",
+    "name": "Pipenv",
+    "note": "25k stars",
+    "stars": 25000,
+    "merged": 1,
+    "first": "2026-12-31T03:39:21Z"
   }
 ]
