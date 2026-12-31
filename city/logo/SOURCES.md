@@ -25,7 +25,11 @@ Each file is the project's own icon, resized. Shapes and colours are not changed
 | `buzz.webp` | chidiwilliams/buzz | `buzz/assets/buzz-icon-1024.png` | MIT |
 | `excel-mcp-server.webp` | haris-musa/excel-mcp-server | `assets/icon.svg` | MIT |
 | `glances.webp` | nicolargo/glances | `docs/_static/Glances Logo dark.svg` | LGPL-3.0 |
+| `vue.webp` | vuejs/language-tools | `extensions/vscode/icon.png` | MIT. [vuejs/art](https://github.com/vuejs/art): the logo is fine "to illustrate professional expertise in portfolios, resumes, and personal websites". Designed by Evan You, CC BY-NC-SA 4.0 |
+| `black.webp` | psf/black | `docs/_static/logo2.png` | MIT |
+| `rembg.webp` | danielgatis/rembg | `docs/images/logo.png`, the picture without the word next to it | MIT |
+| `memos.webp` | usememos/memos | `web/public/logo.webp` | MIT |
 
 Symfony has a sign without a logo: [symfony.com/trademark](https://symfony.com/trademark) asks for a written permission.
 
-Go CDK has no logo either: [go.dev/brand](https://go.dev/brand) asks not to use the Go logo without permission. compromise has no logo in its repository.
+Go CDK has no logo either: [go.dev/brand](https://go.dev/brand) asks not to use the Go logo without permission. compromise has no logo in its repository. Pipenv has none either.

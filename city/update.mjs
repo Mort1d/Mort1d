@@ -1,6 +1,6 @@
 /**
  * Runs once a day. Asks GitHub which pull requests were merged and which are in review, then redraws the pictures
- * and updates the README: the list of fixes, the numbers and the line about reviews.
+ * and updates the README: the wall of projects, the list of fixes and the numbers.
  * If GitHub does not answer, or answers with less than we already have, the old pictures and the old text stay.
  *
  *   node city/update.mjs           ask GitHub
@@ -8,10 +8,11 @@
  *
  * What was broken is written in city/fixes.json (see city/add.mjs). No sentence there yet: the title of the pull request stands in.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { drawButton, drawLogo, drawQuote, QUOTES } from './blocks.mjs';
 import { CARDS, drawCard } from './cards.mjs';
 import { drawCity } from './city.mjs';
+import { about, drawLast, drawTile, label, share, span, WALL } from './wall.mjs';
 
 const USER = 'Mort1d',
   find = (state) => `https://github.com/search?q=is%3Apr+is%3A${state}+author%3A${USER}+-user%3A${USER}&type=pullrequests`,
@@ -103,20 +104,12 @@ async function merged() {
   return out.sort((a, b) => a.first.localeCompare(b.first));
 }
 
-/** The line about pull requests in review: every project once, the best known first. No reviews, no line */
+/** How many pull requests are in review in public projects. Only this number goes on the last tile of the wall */
 async function review() {
   const open = await search('is:open draft:false'),
-    out = [];
-  for (const repo of new Set(open.map((o) => o.repo))) {
-    const r = await api(`repos/${repo}`);
-    if (r.private === false)
-      out.push({ stars: round(r.stargazers_count), name: known(repo).full ?? known(repo).name ?? title(r.name) });
-  }
-  if (!out.length) return '';
-  const all = out.sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).map((o) => o.name),
-    list = all.length > 7 ? [...all.slice(0, 6), `[${all.length - 6} more](${find('open')})`] : all,
-    where = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0];
-  return open.length > 1 ? `More pull requests are in review at ${where}.` : `One more pull request is in review at ${where}.`;
+    seen = new Map();
+  for (const { repo } of open) if (!seen.has(repo)) seen.set(repo, (await api(`repos/${repo}`)).private === false);
+  return open.filter((o) => seen.get(o.repo)).length;
 }
 
 /** Nothing is written when something is wrong: a warning in the log, and the old picture stays */
@@ -132,8 +125,9 @@ if (lost.length) keep(`Fewer pull requests than before in ${lost.map((o) => o.re
 for (const o of now) o.pulls ??= Object.keys(fixes[o.repo] ?? {}).map((number) => ({ number: +number }));
 
 /* ── The list ── */
-/** The three from the cards first, then by stars */
-const ranked = [...now].sort((a, b) => (known(a.repo).card ?? 9) - (known(b.repo).card ?? 9) || b.stars - a.stars || a.repo.localeCompare(b.repo)),
+/** The names everybody knows first, they are listed in wall.json, then by stars */
+const place = (o) => (WALL.first.indexOf(o.repo) + 1 || 99),
+  ranked = [...now].sort((a, b) => place(a) - place(b) || b.stars - a.stars || a.repo.localeCompare(b.repo)),
   total = now.reduce((s, o) => s + o.pulls.length, 0),
   icon = (o) => `${known(o.repo).logo ?? o.repo.split('/')[1].toLowerCase().replace(/[^a-z0-9-]/g, '-')}.svg`,
   plain = (s) => s.replace(/[&<>|[\]*_`\\]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/\s+/g, ' ').trim();
@@ -162,25 +156,54 @@ The same list in [GitHub search](${find('merged')}).
 
 /* ── The README first: when something is off, nothing at all is written ── */
 const FIXES = /(<!-- fixes -->)[^]*?(<!-- end fixes -->)/,
-  MORE = /(<!-- more -->)[^]*?(<!-- end -->)/,
-  REVIEW = /(<!-- review -->)[^]*?(<!-- end review -->)/;
+  WALLS = /(<!-- wall -->)[^]*?(<!-- end wall -->)/,
+  LEAD = /(<!-- lead -->)[^]*?(<!-- end lead -->)/;
 const readme = readFileSync(path('../README.md'), 'utf8').replaceAll('\r', '');
-const line = local
-  ? null
-  : await review().catch((e) => console.log(`::warning::${e.message}. The old line about reviews stays`) ?? null);
-const put = (text, mark, inside, gap = '') => text.replace(mark, (_, a, b) => [a, inside, b].filter(Boolean).join(gap));
-let fresh = put(put(readme, FIXES, list, '\n'), MORE, String(now.length - CARDS.length));
-if (line !== null) fresh = put(fresh, REVIEW, line, '\n\n');
+const was = +(readme.match(WALLS)?.[0].match(/(\d+) more pull requests are in review/)?.[1] ?? 0),
+  open = local ? was : await review().catch((e) => console.log(`::warning::${e.message}. The old number of reviews stays`) ?? was);
 
-const rest = (text) => [FIXES, MORE, REVIEW].reduce((t, mark) => t.replace(mark, ''), text),
+/* ── The wall ── */
+const slug = (o) => o.repo.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'),
+  tile = (href, file, alt, wide, phone) =>
+    `<a href="${href}"><picture><source media="${CALM}" srcset="assets/wall/${file}-phone-still.svg" width="${phone}"><source media="(prefers-reduced-motion: reduce)" srcset="assets/wall/${file}-still.svg"><source media="${PHONE}" srcset="assets/wall/${file}-phone.svg" width="${phone}"><img src="assets/wall/${file}.svg" width="${wide}" align="top" alt="${attr(
+      alt
+    )}"></picture></a>`;
+const last = { wide: span('wide', now.length), phone: span('phone', now.length) };
+const wall = `
+## ${total} fixes merged into ${now.length} projects
+
+<p>${ranked
+  .map((o) => tile(`https://github.com/${o.repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${USER}`, slug(o), label(o), share('wide'), share('phone')))
+  .join('')}${tile(
+  find(open ? 'open' : 'merged').replace(/&/g, '&amp;'),
+  'last',
+  open ? `${open} more pull requests are in review` : 'All merged pull requests on GitHub',
+  share('wide', last.wide),
+  share('phone', last.phone)
+)}</p>
+`;
+/** The line under the title: four names, and all the others as a number */
+const lead = WALL.lead.filter((name) => now.some((o) => about(o).brand === name)),
+  others = now.filter((o) => !lead.includes(about(o).brand)).length,
+  line = `${lead.join(', ')} and ${others} more projects have merged my fixes.`;
+
+const put = (text, mark, inside, gap = '') => text.replace(mark, (_, a, b) => [a, inside, b].filter(Boolean).join(gap));
+const fresh = put(put(put(readme, FIXES, list, '\n'), WALLS, wall, '\n'), LEAD, line);
+
+const rest = (text) => [FIXES, WALLS, LEAD].reduce((t, mark) => t.replace(mark, ''), text),
   links = (text) => new Set(text.match(FIXES)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g) ?? []),
-  has = links(fresh);
+  tiles = (text) => new Set(text.match(WALLS)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pulls\?/g) ?? []),
+  has = links(fresh),
+  stand = tiles(fresh);
 if (
   rest(fresh) !== rest(readme) || // not a letter outside of the marks
   [...links(readme)].some((l) => !has.has(l)) || // no fix gets lost
+  [...tiles(readme)].some((l) => !stand.has(l)) || // and no project
   (FIXES.test(fresh) && has.size !== total) || // the number on the button is the number of links
-  now.length <= CARDS.length ||
-  (fresh.match(REVIEW)?.[0].length ?? 0) > 600 ||
+  (WALLS.test(fresh) && stand.size !== now.length) || // the number in the title is the number of tiles
+  lead.length < 2 ||
+  others < 1 ||
   fresh.length > 4e5
 )
   throw new Error('The update would break the README');
@@ -197,8 +220,18 @@ for (const kind of ['wide', 'phone']) {
   QUOTES.forEach((q, i) => files.push([`${q.id}${end}.svg`, drawQuote(q, kind, i % 2)]));
 }
 for (const o of now) files.push([`logo/${icon(o)}`, drawLogo(o.repo, o.name)]);
+for (const kind of ['wide', 'phone'])
+  for (const still of [false, true]) {
+    const tail = `${kind === 'phone' ? '-phone' : ''}${still ? '-still' : ''}.svg`;
+    ranked.forEach((o, i) => files.push([`wall/${slug(o)}${tail}`, drawTile(o, kind, i, { still })]));
+    files.push([`wall/last${tail}`, drawLast(open, kind, now.length, last[kind], { still })]);
+  }
 
-mkdirSync(path('../assets/logo'), { recursive: true });
+for (const dir of ['logo', 'wall']) {
+  mkdirSync(path(`../assets/${dir}`), { recursive: true });
+  // pictures of tiles that are not on the wall any more
+  for (const f of readdirSync(path(`../assets/${dir}`))) if (f.endsWith('.svg') && !files.some(([name]) => name === `${dir}/${f}`)) rmSync(path(`../assets/${dir}/${f}`));
+}
 for (const [file, text] of files) writeFileSync(path(`../assets/${file}`), text);
 writeFileSync(path('data.json'), `${JSON.stringify(now, null, 2)}\n`);
 writeFileSync(path('../README.md'), fresh);
@@ -206,4 +239,4 @@ console.log(now.map((o) => `${o.name}: ${o.merged} merged, ${o.note}`).join('\n'
 console.log(`${total} fixes in ${now.length} projects`);
 const silent = now.flatMap((o) => o.pulls.filter((p) => !fixes[o.repo]?.[p.number]).map((p) => `${o.repo}#${p.number}`));
 if (silent.length) console.log(`::notice::No sentence yet for ${silent.join(', ')}: the title stands in`);
-if (line !== null) console.log(line || 'Nothing is in review');
+console.log(`${open} in review`);

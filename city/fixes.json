@@ -1,6 +1,7 @@
 {
   "thedotmack/claude-mem": {
-    "8557": "Keys in colored terminal output, such as `grep --color=always`, were saved in clear text and sent to the model."
+    "8557": "Keys in colored terminal output, such as `grep --color=always`, were saved in clear text and sent to the model.",
+    "8570": "With redaction on, keys in colored terminal output still reached the model provider and stayed in files on disk."
   },
   "pingdotgg/t3code": {
     "66901": "On Windows, reverting an agent's changes could delete files outside the project.",
@@ -45,7 +46,8 @@
     "3461": "After the mail server refused one message, every later message in the same loop failed too."
   },
   "grpc-ecosystem/grpc-gateway": {
-    "7955": "A client that sent a malformed message to a streaming endpoint got \"context canceled\" instead of a 400 with the reason."
+    "7955": "A client that sent a malformed message to a streaming endpoint got \"context canceled\" instead of a 400 with the reason.",
+    "7958": "A PATCH request with an empty field mask in its address could erase the fields it did not mention."
   },
   "openai/codex-security": {
     "4504": "Saved security scans became unreadable when Git could not identify the checkout, for example with no Git installed or a worktree detached from its main repo."
@@ -84,5 +86,20 @@
   },
   "google/go-cloud": {
     "3950": "If Kafka deleted old messages before a slow reader got to them, the subscription silently stopped receiving anything from that partition."
+  },
+  "psf/black": {
+    "6054": "A file that was saved while Black was still working could be skipped on later runs, as if it were already formatted."
+  },
+  "danielgatis/rembg": {
+    "932": "After a fresh install with uv, `import rembg` and every `rembg` command ended in an error."
+  },
+  "vuejs/language-tools": {
+    "6572": "Vue components registered through a variable or a separate file were not checked in templates, and in strict mode correct ones were marked as errors."
+  },
+  "usememos/memos": {
+    "6981": "Importing notes as copies, or into a second account, left out every note with an uploaded image in its text."
+  },
+  "pypa/pipenv": {
+    "7160": "Adding a development package could lock a version that did not work with the packages already locked for production."
   }
 }
