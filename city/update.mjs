@@ -12,7 +12,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { drawButton, drawLogo, drawQuote, QUOTES } from './blocks.mjs';
 import { CARDS, drawCard } from './cards.mjs';
 import { drawCity } from './city.mjs';
-import { about, drawLast, drawTile, label, share, span, WALL } from './wall.mjs';
+import { drawLast, drawTile, label, share, span, WALL } from './wall.mjs';
 
 const USER = 'Mort1d',
   find = (state) => `https://github.com/search?q=is%3Apr+is%3A${state}+author%3A${USER}+-user%3A${USER}&type=pullrequests`,
@@ -156,8 +156,7 @@ The same list in [GitHub search](${find('merged')}).
 
 /* ── The README first: when something is off, nothing at all is written ── */
 const FIXES = /(<!-- fixes -->)[^]*?(<!-- end fixes -->)/,
-  WALLS = /(<!-- wall -->)[^]*?(<!-- end wall -->)/,
-  LEAD = /(<!-- lead -->)[^]*?(<!-- end lead -->)/;
+  WALLS = /(<!-- wall -->)[^]*?(<!-- end wall -->)/;
 const readme = readFileSync(path('../README.md'), 'utf8').replaceAll('\r', '');
 const was = +(readme.match(WALLS)?.[0].match(/(\d+) more pull requests are in review/)?.[1] ?? 0),
   open = local ? was : await review().catch((e) => console.log(`::warning::${e.message}. The old number of reviews stays`) ?? was);
@@ -183,15 +182,10 @@ const wall = `
   share('phone', last.phone)
 )}</p>
 `;
-/** The line under the title: four names, and all the others as a number */
-const lead = WALL.lead.filter((name) => now.some((o) => about(o).brand === name)),
-  others = now.filter((o) => !lead.includes(about(o).brand)).length,
-  line = `${lead.join(', ')} and ${others} more projects have merged my fixes.`;
-
 const put = (text, mark, inside, gap = '') => text.replace(mark, (_, a, b) => [a, inside, b].filter(Boolean).join(gap));
-const fresh = put(put(put(readme, FIXES, list, '\n'), WALLS, wall, '\n'), LEAD, line);
+const fresh = put(put(readme, FIXES, list, '\n'), WALLS, wall, '\n');
 
-const rest = (text) => [FIXES, WALLS, LEAD].reduce((t, mark) => t.replace(mark, ''), text),
+const rest = (text) => [FIXES, WALLS].reduce((t, mark) => t.replace(mark, ''), text),
   links = (text) => new Set(text.match(FIXES)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g) ?? []),
   tiles = (text) => new Set(text.match(WALLS)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pulls\?/g) ?? []),
   has = links(fresh),
@@ -202,8 +196,6 @@ if (
   [...tiles(readme)].some((l) => !stand.has(l)) || // and no project
   (FIXES.test(fresh) && has.size !== total) || // the number on the button is the number of links
   (WALLS.test(fresh) && stand.size !== now.length) || // the number in the title is the number of tiles
-  lead.length < 2 ||
-  others < 1 ||
   fresh.length > 4e5
 )
   throw new Error('The update would break the README');

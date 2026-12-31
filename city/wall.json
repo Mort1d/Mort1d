@@ -1,5 +1,5 @@
 {
-  "about": "The order of the wall: names everybody knows first, then by stars. lead: the names in the line under the title",
+  "about": "The order of the wall: names everybody knows first, then by stars",
   "first": [
     "openai/codex-security",
     "TelegramMessenger/telegram-macos",
@@ -9,11 +9,5 @@
     "nestjs/nest",
     "symfony/symfony",
     "psf/black"
-  ],
-  "lead": [
-    "OpenAI",
-    "Telegram",
-    "Google",
-    "Vue"
   ]
 }

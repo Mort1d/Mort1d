@@ -102,11 +102,11 @@ export function drawTile(o, kind, i, { still = false } = {}) {
       lamps.g +
       write(c, x + lamps.w + 7, 53.4, '#ffc6bc');
   } else {
-    const room = w - 16,
+    const room = w - 14,
       a = fit('name', brand, 13.6, room, 12),
       b = fit('text', second, 12, room, 12),
       c = outline('text', words(count), 12);
-    inside = plate(o.repo, o.name, 8, 7, 28) + write(c, w - 8 - c.w, 25.6, '#ffc6bc') + write(a, 8, 48.6) + write(b, 8, 63, '#cbd6e6');
+    inside = plate(o.repo, o.name, 7, 7, 28) + write(c, w - 7 - c.w, 25.6, '#ffc6bc') + write(a, 7, 48.6) + write(b, 7, 63, '#cbd6e6');
   }
   return frame(kind, i, 1, label(o), color, inside, still);
 }

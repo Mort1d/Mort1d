@@ -9,7 +9,7 @@ const light = (id) =>
 /** A logo on its plate, s points wide. The logo keeps its shape and colours. No logo: the first letter of the name */
 const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos']);
 export function plate(repo, name, x, y, s) {
-  const { logo, plate: fill = '#0b0d13', size: [w, h] = [1, 1], letter } = known[repo] ?? {};
+  const { logo, plate: fill = '#0b0d13', size: [w, h] = [1, 1], letter, color = '#aab8d4' } = known[repo] ?? {};
   let inside;
   if (logo) {
     const k = (s * (FULL.has(logo) ? 1 : w / h > 1.6 ? 0.9 : 0.8)) / Math.max(w, h);
@@ -18,9 +18,11 @@ export function plate(repo, name, x, y, s) {
     )}"/>`;
   } else {
     const o = outline('name', letter ?? name[0].toUpperCase(), s * (letter ? 0.46 : 0.56));
-    inside = write(o, x + (s - o.w) / 2, y + (s + o.cap) / 2, '#e6ebf5');
+    inside = write(o, x + (s - o.w) / 2, y + (s + o.cap) / 2, '#fff');
   }
-  return `<rect x="${n(x)}" y="${n(y)}" width="${s}" height="${s}" rx="${n(s * 0.24)}" fill="${logo ? fill : '#2a303c'}"/>${inside}`;
+  return `<rect x="${n(x)}" y="${n(y)}" width="${s}" height="${s}" rx="${n(s * 0.24)}" fill="${logo ? fill : '#0b0d13'}"/>${
+    logo ? '' : `<rect x="${n(x)}" y="${n(y)}" width="${s}" height="${s}" rx="${n(s * 0.24)}" fill="${color}" opacity=".34"/>`
+  }${inside}`;
 }
 const svg = (w, h, title, inside, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(title)}</title>${
