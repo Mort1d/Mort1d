@@ -3,7 +3,7 @@
     "repo": "TelegramMessenger/telegram-macos",
     "name": "Telegram for macOS",
     "note": "official app",
-    "stars": 310,
+    "stars": 320,
     "merged": 1,
     "first": "2026-12-27T06:58:51Z",
     "pulls": [
@@ -63,7 +63,7 @@
     "repo": "infiniflow/ragflow",
     "name": "RAGFlow",
     "note": "97k stars",
-    "stars": 97000,
+    "stars": 98000,
     "merged": 1,
     "first": "2026-12-29T06:10:11Z",
     "pulls": [
@@ -434,6 +434,76 @@
     "pulls": [
       {
         "number": 1575
+      }
+    ]
+  },
+  {
+    "repo": "Y2Z/monolith",
+    "name": "Monolith",
+    "note": "15k stars",
+    "stars": 16000,
+    "merged": 1,
+    "first": "2027-01-01T00:07:45Z",
+    "pulls": [
+      {
+        "number": 624,
+        "title": "Keep images the size they're shown in when saving one of several"
+      }
+    ]
+  },
+  {
+    "repo": "dbcli/mycli",
+    "name": "Mycli",
+    "note": "12k stars",
+    "stars": 12000,
+    "merged": 1,
+    "first": "2027-01-01T00:35:08Z",
+    "pulls": [
+      {
+        "number": 2683,
+        "title": "Read SQL from standard input as UTF-8"
+      }
+    ]
+  },
+  {
+    "repo": "coturn/coturn",
+    "name": "coturn",
+    "note": "14k stars",
+    "stars": 15000,
+    "merged": 1,
+    "first": "2027-01-01T02:00:20Z",
+    "pulls": [
+      {
+        "number": 2182,
+        "title": "Refresh the original allocation on a mobility resume"
+      }
+    ]
+  },
+  {
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "name": "MoneyPrinterTurbo",
+    "note": "151k stars",
+    "stars": 150000,
+    "merged": 1,
+    "first": "2027-01-01T02:22:22Z",
+    "pulls": [
+      {
+        "number": 2090,
+        "title": "fix(video): convert HDR footage to SDR instead of washing out its colors"
+      }
+    ]
+  },
+  {
+    "repo": "zhayujie/CowAgent",
+    "name": "CowAgent",
+    "note": "48k stars",
+    "stars": 49000,
+    "merged": 1,
+    "first": "2027-01-01T03:58:54Z",
+    "pulls": [
+      {
+        "number": 4919,
+        "title": "fix(memory): keep MEMORY.md when the dream answer was cut off for any reason"
       }
     ]
   }
