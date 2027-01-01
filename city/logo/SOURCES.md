@@ -30,7 +30,10 @@ Each file is the project's own icon, resized. Shapes and colours are not changed
 | `rembg.webp` | danielgatis/rembg | `docs/images/logo.png`, the picture without the word next to it | MIT |
 | `memos.webp` | usememos/memos | `web/public/logo.webp` | MIT |
 | `svgedit.webp` | SVG-Edit/svgedit | `src/editor/images/logo.svg` | MIT |
+| `moneyprinterturbo.webp` | harry0703/MoneyPrinterTurbo | `desktop/branding/MoneyPrinterTurbo.png` | MIT |
+| `cowagent.webp` | zhayujie/CowAgent | `channel/web/static/logos/cowagent.svg` | MIT |
+| `monolith.webp` | Y2Z/monolith | `assets/icon/icon.png` | 0BSD |
 
 Symfony has a sign without a logo: [symfony.com/trademark](https://symfony.com/trademark) asks for a written permission.
 
-Go CDK has no logo either: [go.dev/brand](https://go.dev/brand) asks not to use the Go logo without permission. compromise has no logo in its repository. Pipenv has none either.
+Go CDK has no logo either: [go.dev/brand](https://go.dev/brand) asks not to use the Go logo without permission. compromise has no logo in its repository. Pipenv, coturn and mycli have none either.

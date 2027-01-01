@@ -439,29 +439,27 @@
   },
   {
     "repo": "Y2Z/monolith",
-    "name": "Monolith",
+    "name": "monolith",
     "note": "15k stars",
     "stars": 16000,
     "merged": 1,
     "first": "2027-01-01T00:07:45Z",
     "pulls": [
       {
-        "number": 624,
-        "title": "Keep images the size they're shown in when saving one of several"
+        "number": 624
       }
     ]
   },
   {
     "repo": "dbcli/mycli",
-    "name": "Mycli",
+    "name": "mycli",
     "note": "12k stars",
     "stars": 12000,
     "merged": 1,
     "first": "2027-01-01T00:35:08Z",
     "pulls": [
       {
-        "number": 2683,
-        "title": "Read SQL from standard input as UTF-8"
+        "number": 2683
       }
     ]
   },
@@ -474,8 +472,7 @@
     "first": "2027-01-01T02:00:20Z",
     "pulls": [
       {
-        "number": 2182,
-        "title": "Refresh the original allocation on a mobility resume"
+        "number": 2182
       }
     ]
   },
@@ -488,8 +485,7 @@
     "first": "2027-01-01T02:22:22Z",
     "pulls": [
       {
-        "number": 2090,
-        "title": "fix(video): convert HDR footage to SDR instead of washing out its colors"
+        "number": 2090
       }
     ]
   },
@@ -502,8 +498,7 @@
     "first": "2027-01-01T03:58:54Z",
     "pulls": [
       {
-        "number": 4919,
-        "title": "fix(memory): keep MEMORY.md when the dream answer was cut off for any reason"
+        "number": 4919
       }
     ]
   }

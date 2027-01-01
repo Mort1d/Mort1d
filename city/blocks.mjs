@@ -7,7 +7,7 @@ const light = (id) =>
   size[id] ? `<image href="${data(`art/cards/${id}.webp`)}" width="${size[id][0]}" height="${size[id][1]}" preserveAspectRatio="none"/>` : '';
 
 /** A logo on its plate, s points wide. The logo keeps its shape and colours. No logo: the first letter of the name */
-const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos']);
+const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos', 'moneyprinterturbo']);
 export function plate(repo, name, x, y, s) {
   const { logo, plate: fill = '#0b0d13', size: [w, h] = [1, 1], letter, color = '#aab8d4' } = known[repo] ?? {};
   let inside;

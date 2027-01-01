@@ -171,7 +171,7 @@ function sign(t) {
   return out + small(b, (w - b.w) / 2, y0 + head + best.o.length * step + 9);
 }
 /** These logos are tiles themselves and fill the whole plate */
-const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos']);
+const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos', 'moneyprinterturbo']);
 
 /* ── Plan of the city ── */
 /** A facade keeps its left and right edges, extra window columns in the middle are left out */

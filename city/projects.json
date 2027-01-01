@@ -29,7 +29,7 @@
   "rhaiscript/rhai": {"name": "Rhai", "logo": "rhai", "size": [57, 96], "color": "#ffb02e"},
   "h2database/h2database": {"name": "H2 Database"},
   "psf/black": {"name": "Black", "logo": "black", "size": [96, 47], "color": "#d7dce6", "plate": "#fff"},
-  "coturn/coturn": {"name": "coturn"},
+  "coturn/coturn": {"name": "coturn", "color": "#9db8ff"},
   "filamentphp/filament": {"name": "Filament", "logo": "filament", "size": [96, 96], "color": "#fdae4b"},
   "thedotmack/claude-mem": {"name": "claude-mem", "logo": "claude-mem", "size": [96, 92], "color": "#ff8a5c"},
   "PHPMailer/PHPMailer": {"name": "PHPMailer", "logo": "phpmailer", "size": [96, 92], "color": "#ffd070", "plate": "#333333"},
@@ -42,5 +42,9 @@
   "vuejs/language-tools": {"name": "Vue language tools", "logo": "vue", "size": [96, 83], "color": "#42d392", "sign": "Vue", "brand": "Vue", "product": "language tools"},
   "usememos/memos": {"name": "Memos", "logo": "memos", "size": [96, 96], "color": "#a9cdb6", "plate": "#b9c9ba"},
   "pypa/pipenv": {"name": "Pipenv", "color": "#ffd166"},
-  "SVG-Edit/svgedit": {"name": "SVG-Edit", "logo": "svgedit", "size": [90, 96], "color": "#f8ba00"}
+  "SVG-Edit/svgedit": {"name": "SVG-Edit", "logo": "svgedit", "size": [90, 96], "color": "#f8ba00"},
+  "Y2Z/monolith": {"name": "monolith", "logo": "monolith", "size": [90, 96], "color": "#d5dae6", "plate": "#fff"},
+  "dbcli/mycli": {"name": "mycli", "color": "#8fe3d0"},
+  "harry0703/MoneyPrinterTurbo": {"name": "MoneyPrinterTurbo", "logo": "moneyprinterturbo", "size": [96, 96], "color": "#9a7bff", "sign": "MoneyPrinter Turbo", "brand": "MoneyPrinter"},
+  "zhayujie/CowAgent": {"name": "CowAgent", "logo": "cowagent", "size": [96, 96], "color": "#5fce72"}
 }
