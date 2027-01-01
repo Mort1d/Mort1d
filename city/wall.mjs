@@ -1,5 +1,5 @@
 /**
- * The open wall: one tile for every project that merged my fixes, and a last tile for the pull requests in review.
+ * The open wall: a tile for a project that merged my fixes, and a last tile for the pull requests in review. How many fit is in wall.json.
  * A tile says the brand, the product or the stars, and how many fixes: one red window is one fix, as in the city, with the number in words.
  * The last tile is stretched to the end of its row, so the wall never has a hole.
  */

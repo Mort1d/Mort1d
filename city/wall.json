@@ -1,5 +1,6 @@
 {
-  "about": "The order of the wall: names everybody knows first, then by stars",
+  "about": "The order of the wall: names everybody knows first, then by stars. No more tiles than `most`: with the last one it is seven full rows on a computer",
+  "most": 34,
   "first": [
     "openai/codex-security",
     "TelegramMessenger/telegram-macos",

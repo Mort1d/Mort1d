@@ -168,11 +168,15 @@ const slug = (o) => o.repo.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     `<a href="${href}"><picture><source media="${CALM}" srcset="assets/wall/${file}-phone-still.svg" width="${phone}"><source media="(prefers-reduced-motion: reduce)" srcset="assets/wall/${file}-still.svg"><source media="${PHONE}" srcset="assets/wall/${file}-phone.svg" width="${phone}"><img src="assets/wall/${file}.svg" width="${wide}" align="top" alt="${attr(
       alt
     )}"></picture></a>`;
-const last = { wide: span('wide', now.length), phone: span('phone', now.length) };
+/** The wall does not grow for ever, the page stays short. The names from wall.json and the projects that merged three fixes or more keep their tiles, then the stars decide. Everything is in the list */
+const keeps = (o) => (place(o) < 99 ? 2 : o.pulls.length > 2 ? 1 : 0),
+  seats = new Set([...ranked].sort((a, b) => keeps(b) - keeps(a)).slice(0, WALL.most)),
+  standing = ranked.filter((o) => seats.has(o)),
+  last = { wide: span('wide', standing.length), phone: span('phone', standing.length) };
 const wall = `
 ## ${total} fixes merged into ${now.length} projects
 
-<p>${ranked
+<p>${standing
   .map((o) => tile(`https://github.com/${o.repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${USER}`, slug(o), label(o), share('wide'), share('phone')))
   .join('')}${tile(
   find(open ? 'open' : 'merged').replace(/&/g, '&amp;'),
@@ -189,13 +193,13 @@ const rest = (text) => [FIXES, WALLS].reduce((t, mark) => t.replace(mark, ''), t
   links = (text) => new Set(text.match(FIXES)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g) ?? []),
   tiles = (text) => new Set(text.match(WALLS)?.[0].match(/github\.com\/[\w.-]+\/[\w.-]+\/pulls\?/g) ?? []),
   has = links(fresh),
-  stand = tiles(fresh);
+  ours = new Set(now.map((o) => `github.com/${o.repo}/pulls?`));
 if (
   rest(fresh) !== rest(readme) || // not a letter outside of the marks
   [...links(readme)].some((l) => !has.has(l)) || // no fix gets lost
-  [...tiles(readme)].some((l) => !stand.has(l)) || // and no project
+  [...tiles(readme)].some((l) => !ours.has(l)) || // and no project: a tile may leave the wall, but only for the list
   (FIXES.test(fresh) && has.size !== total) || // the number on the button is the number of links
-  (WALLS.test(fresh) && stand.size !== now.length) || // the number in the title is the number of tiles
+  (WALLS.test(fresh) && tiles(fresh).size !== Math.min(now.length, WALL.most)) || // the wall is full
   fresh.length > 4e5
 )
   throw new Error('The update would break the README');
@@ -215,8 +219,8 @@ for (const o of now) files.push([`logo/${icon(o)}`, drawLogo(o.repo, o.name)]);
 for (const kind of ['wide', 'phone'])
   for (const still of [false, true]) {
     const tail = `${kind === 'phone' ? '-phone' : ''}${still ? '-still' : ''}.svg`;
-    ranked.forEach((o, i) => files.push([`wall/${slug(o)}${tail}`, drawTile(o, kind, i, { still })]));
-    files.push([`wall/last${tail}`, drawLast(open, kind, now.length, last[kind], { still })]);
+    standing.forEach((o, i) => files.push([`wall/${slug(o)}${tail}`, drawTile(o, kind, i, { still })]));
+    files.push([`wall/last${tail}`, drawLast(open, kind, standing.length, last[kind], { still })]);
   }
 
 for (const dir of ['logo', 'wall']) {

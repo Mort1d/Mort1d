@@ -45,6 +45,7 @@ const KIND = {
     speed: 182,
     block: 41,
     moon: 116,
+    first: 0.74, // the first frame: how far he is through the jumps before the cut
     min: 68,
     heavy: 1.3,
     far: 1,
@@ -57,10 +58,11 @@ const KIND = {
     gap: [12, 12, 12],
     tall: [152, 222],
     most: 11,
-    z: 0.158,
-    speed: 122,
-    block: 29,
+    z: 0.2,
+    speed: 150,
+    block: 33,
     moon: 92,
+    first: 0.9,
     min: 84,
     heavy: 1.46,
     far: 0.82,
@@ -103,7 +105,7 @@ const neon = (o, x, y) =>
 
 /**
  * The sign: the logo of the project on a lit plate, the name and the stars under it. The logo itself is never touched:
- * the light comes from the plate behind it. A project without a logo gets larger letters
+ * the light comes from the plate behind it. A project without a logo has its first letter there, as on the wall
  */
 const TILE = 38;
 function sign(t) {
@@ -116,13 +118,10 @@ function sign(t) {
     words = name.split(' '),
     cut = (from, to) => words.slice(from, to).join(' '),
     ways = [[name]];
-  for (let i = 1; i < words.length; i++) {
-    ways.push([cut(0, i), cut(i)]);
-    if (!logo) for (let k = i + 1; k < words.length; k++) ways.push([cut(0, i), cut(i, k), cut(k)]);
-  }
+  for (let i = 1; i < words.length; i++) ways.push([cut(0, i), cut(i)]);
   let best = null;
   for (const lines of ways)
-    for (let size = logo ? 18 : 34; size >= 10; size -= 0.5) {
+    for (let size = 18; size >= 10; size -= 0.5) {
       const o = lines.map((s) => outline('sign', s, size));
       if (Math.max(...o.map((q) => q.w)) > room && size > 10) continue;
       const score = size - (lines.length - 1) * 3.4;
@@ -132,13 +131,12 @@ function sign(t) {
   const wide = outline('text', t.note, 11.6),
     b = wide.w > room ? outline('text', t.note, (11.6 * room) / wide.w) : wide,
     step = best.size * 0.92,
-    head = logo ? TILE + 5 : 3,
-    tall = Math.max(6 + head + best.o.length * step + 14, 82), // without a logo the board is as tall as the others
-    block = best.o.length * step + 14,
+    head = TILE + 8,
+    tall = 7 + head + best.o.length * step + 17,
     low = top + tall,
     sill = t.art.rows.map((y) => y - t.art.top + t.art.win[1] / 2 + 1).find((y) => y > low && y < low + t.art.win[1] * 0.6), // no slivers of glass under a board: it covers the whole row
     high = sill ? sill - top : tall,
-    y0 = top + (high - (logo ? tall : block + 9)) / 2 + (logo ? 6 : 3),
+    y0 = top + (high - tall) / 2 + 7,
     mid = w / 2,
     color = about.color ?? '#dfe7f6';
   t.low = top + high;
@@ -146,29 +144,26 @@ function sign(t) {
   let out = `<rect x="4" y="${n(top)}" width="${n(w - 8)}" height="${n(high)}" rx="5" fill="#07080b" fill-opacity=".94"/><path d="M9 ${n(
     top + 0.5
   )}H${n(w - 9)}" stroke="${color}" stroke-opacity=".7" stroke-linecap="round"/>`;
+  const x = mid - TILE / 2,
+    square = (p, fill, more = '') =>
+      `<rect x="${n(x - p)}" y="${n(y0 - p)}" width="${n(TILE + 2 * p)}" height="${n(TILE + 2 * p)}" rx="${n(9 + p)}" fill="${fill}"${more}/>`;
+  out += square(5, color, ' opacity=".16"') + square(2.4, color, ' opacity=".34"') + square(0, about.plate ?? '#0b0d13');
   if (logo) {
     const [lw, lh] = about.size ?? [1, 1],
       full = Math.min(lw, lh) / Math.max(lw, lh) > 0.97 && FULL.has(logo),
-      k = (full ? TILE : TILE - (lw / lh > 1.6 ? 4 : 7)) / Math.max(lw, lh),
-      x = mid - TILE / 2;
-    out += [
-      [5, 0.16],
-      [2.4, 0.34],
-    ]
-      .map(
-        ([p, o]) =>
-          `<rect x="${n(x - p)}" y="${n(y0 - p)}" width="${n(TILE + 2 * p)}" height="${n(TILE + 2 * p)}" rx="${n(9 + p)}" fill="${color}" opacity="${o}"/>`
-      )
-      .join('');
-    out += `<rect x="${n(x)}" y="${n(y0)}" width="${TILE}" height="${TILE}" rx="9" fill="${about.plate ?? '#0b0d13'}"/><image x="${n(
-      mid - (lw * k) / 2
-    )}" y="${n(y0 + TILE / 2 - (lh * k) / 2)}" width="${n(lw * k)}" height="${n(lh * k)}" href="${data(`logo/${logo}.webp`)}"/>`;
+      k = (full ? TILE : TILE - (lw / lh > 1.6 ? 4 : 7)) / Math.max(lw, lh);
+    out += `<image x="${n(mid - (lw * k) / 2)}" y="${n(y0 + TILE / 2 - (lh * k) / 2)}" width="${n(lw * k)}" height="${n(lh * k)}" href="${data(
+      `logo/${logo}.webp`
+    )}"/>`;
+  } else {
+    const o = outline('sign', about.letter ?? name[0].toUpperCase(), 27);
+    out += square(0, color, ' opacity=".34"') + `<path transform="matrix(${n(o.k, 4)} 0 0 ${n(-o.k, 4)} ${n(mid - o.w / 2, 2)} ${n(y0 + (TILE + o.cap) / 2, 2)})" d="${o.d}" fill="#fff"/>`;
   }
   t.glow = [mid, top + high * 0.62]; // the light comes from the sign, not from the roof
   best.o.forEach((o, i) => {
     out += neon(o, (w - o.w) / 2, y0 + head + step * (i + 0.5) + o.cap / 2 - 0.5);
   });
-  return out + small(b, (w - b.w) / 2, y0 + head + best.o.length * step + 9);
+  return out + small(b, (w - b.w) / 2, y0 + head + best.o.length * step + 10);
 }
 /** These logos are tiles themselves and fill the whole plate */
 const FULL = new Set(['excel-mcp-server', 'filament', 'buzz', 'telegram-macos', 'moneyprinterturbo']);
@@ -224,7 +219,7 @@ function plan(projects, K) {
     top = order[0];
   const towers = row.map((p) => ({
       ...p,
-      ...facade(p.style, Math.min(w1 * (p === top ? heavy : p.merged > 6 ? 1.6 : p.merged > 4 ? 1.22 : known[p.repo]?.logo ? 1 : 1.2), 232)),
+      ...facade(p.style, Math.min(w1 * (p === top ? heavy : p.merged > 6 ? 1.6 : p.merged > 4 ? 1.22 : 1), 232)),
       h: lerp(...K.tall, high(p.stars)),
       top: p === top,
     })),
@@ -233,23 +228,25 @@ function plan(projects, K) {
   for (const t of towers) {
     // a tower is tall enough for its sign and for every window under the sign
     t.board = sign(t);
-    const rows = t.art.rows.map((y) => y - t.art.top).filter((y) => y - t.art.win[1] / 2 > t.low - 1),
+    const rows = t.art.rows.map((y) => y - t.art.top).filter((y) => y - t.art.win[1] / 2 > t.low + AIR[0]),
       need = rows[Math.min(Math.ceil(t.merged / t.cols.length), rows.length) - 1] ?? 0;
-    t.h = clamp(Math.max(t.h, need + t.art.win[1] / 2 + 10), 0, 222);
+    t.h = clamp(Math.max(t.h, need + t.art.win[1] / 2 + AIR[1] + 2), 0, 232);
     t.x = x;
     t.y = Math.round(K.water - t.h);
     x += t.w + gap;
   }
   return { towers, gap, ring, length: total };
 }
+/** A lit window has a frame of light, the board above and the embankment below do not cut it */
+const AIR = [6, 15];
 /** Which windows are lit: far from each other, always the same ones for the same project */
 function lit(t, count, K) {
   const r = random(hash(t.repo)),
     tall = t.art.win[1],
     all = t.cols
       .flatMap((x, c) => t.art.rows.map((y, q) => ({ x, y: y - t.art.top, c, q, v: r() })))
-      .filter((o) => o.y + tall / 2 < t.h - 8),
-    clear = all.filter((o) => o.y - tall / 2 > t.low - 1), // the sign does not cover it
+      .filter((o) => o.y + tall / 2 < t.h - AIR[1]),
+    clear = all.filter((o) => o.y - tall / 2 > t.low + AIR[0]), // the sign does not cover it
     cells = clear.length >= count ? clear : all.filter((o) => o.y > t.low);
   const got = [],
     cx = t.w * lerp(0.3, 0.7, r());
@@ -310,6 +307,43 @@ function clock(T, start) {
   };
 }
 
+/* ── The light follows him ── */
+/** Ahead of him the windows only smoulder, under his feet the house flares up, behind him it burns. Points are [second after he came, strength] */
+const BURN = [
+    [0, 0],
+    [0.09, 1],
+  ],
+  FLASH = [
+    [0, 0],
+    [0.09, 1],
+    [0.75, 0],
+  ],
+  CLIMB = [
+    [0.1, 0],
+    [0.7, 1],
+  ];
+/** What one house shows during the loop of T seconds when he comes at second `at`. The copies of a house are one loop apart, so there is no seam */
+function follow(points, at, T) {
+  const value = (s) => {
+      const i = points.findIndex(([q]) => s < q);
+      if (i < 1) return points.at(i)[1]; // before the first point or after the last one
+      const [a, va] = points[i - 1],
+        [b, vb] = points[i];
+      return lerp(va, vb, (s - a) / (b - a));
+    },
+    ks = [0, ...points.map(([s]) => at + s).filter((t) => t > 0.002 && t < T - 0.002), T],
+    vs = ks.map((t) => n(value(t - at), 2));
+  return {
+    rest: vs[0],
+    move: vs.every((v) => v === vs[0])
+      ? ''
+      : `<animate attributeName="opacity" values="${vs.join(';')}" keyTimes="${ks.map((t) => n(t / T, 5)).join(';')}" dur="${n(
+          T,
+          3
+        )}s" repeatCount="indefinite"/>`,
+  };
+}
+
 /* ── The samurai ── */
 const deg = (a) => (-a * 180) / Math.PI;
 /** One bone drawn along +y from its joint */
@@ -338,7 +372,7 @@ const bodyDefs = () =>
     boneImage('h3', 53),
     boneImage('h2', 53),
     boneImage('h1', 53),
-    boneImage('katana', 104),
+    boneImage('katana', 122, 1.45),
     ...[0, 1].flatMap((k) => Array.from({ length: LINKS }, (_, i) => boneImage(`cloth${k + 1}-${i}`, LINK, k ? 1.6 : 1.4))),
   ].join('');
 // far limbs share the joints of the near ones
@@ -426,7 +460,8 @@ const frozen = (f, z) => {
     return `<g transform="${move}${how === 'slide' ? `translate(${n(v)} 0)` : `rotate(${n(v)})`}">${inner}</g>`;
   })}</g>`;
 };
-function alive(frames, z, T, extra) {
+/** lap: how far from the start he is when the loop ends, on a street that goes round */
+function alive(frames, z, T, extra, lap) {
   const js = frames.map(joints),
     time = `dur="${n(T, 3)}s" repeatCount="indefinite"`;
   const turn = (path, inner, x, y, how) => {
@@ -457,7 +492,7 @@ function alive(frames, z, T, extra) {
             )})"><animateTransform attributeName="transform" type="rotate" values="${values}" ${time}/>${inner}</g>`;
     return x || y ? `<g transform="translate(${n(x)} ${n(y)})">${g}</g>` : g;
   };
-  const xy = [...frames, frames[0]].map((f) => `${n(f.x, 2)} ${n(f.y, 2)}`);
+  const xy = [...frames, { x: frames[0].x + lap, y: frames[0].y }].map((f) => `${n(f.x, 2)} ${n(f.y, 2)}`);
   return `<g transform="translate(${xy[0]})"><animateTransform attributeName="transform" type="translate" values="${xy.join(
     ';'
   )}" ${time}/><g transform="scale(${z})">${figure(turn, extra)}</g></g>`;
@@ -534,10 +569,12 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
       m = way.frames.findIndex((q) => q.x >= from + length);
       if ((way.frames.length - m) / FPS <= 15.9) break;
     }
-    const f = way.frames;
-    way.frames = f.slice(m);
+    // the lap ends where it began, otherwise he lands on the first roof twice
+    const f = way.frames,
+      over = f.findIndex((q) => q.x >= from + 2 * length);
+    way.frames = f.slice(m, over < 0 ? undefined : over);
     way.seconds = way.frames.length / FPS;
-    way.events = way.events.filter((e) => e.t >= m / FPS).map((e) => ({ ...e }));
+    way.events = way.events.filter((e) => e.t >= m / FPS && e.t < m / FPS + way.seconds).map((e) => ({ ...e }));
     way.t0 = m / FPS;
     view = true;
   } else {
@@ -562,10 +599,15 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
     flight = F.map((f, i) => [f, i])
       .filter(([f]) => f.t < hit.t && f.mark !== null && f.mark !== 'look' && f.t > hit.t - 2.6)
       .map(([, i]) => i),
-    poster = still ? F.findIndex((f) => f.t >= hit.end + 0.42) : flight[Math.floor(flight.length * 0.74)] ?? 0,
+    poster = still ? F.findIndex((f) => f.t >= hit.end + 0.42) : flight[Math.floor(flight.length * K.first)] ?? 0,
     start = F[poster].t,
     time = clock(T, start),
-    frames = [...F.slice(poster), ...F.slice(0, poster)];
+    frames = [...F.slice(poster), ...F.slice(0, poster)],
+    // the cut: the blade goes through, the top half slides, the block falls apart
+    t1 = hit.t,
+    tc = t1 + 0.06,
+    slide = tc + 0.42,
+    burst = tc + 0.72;
   const X = (x) => x - shift0;
   for (const f of frames) f.x = X(f.x);
   let cams = null;
@@ -691,10 +733,32 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
       if (W - right.a > 40) world.push(prop('torii', lerp(right.a, W, 0.62), right.y));
     }
   }
-  const windows = [],
+  const houses = [],
     boards = [],
-    signs = [],
     own = ['pipes', 'dish', 'fans', 'box', 'mast', 'cabin'];
+  /* When he comes to each house, in seconds of the loop, for its copy number 0. The tallest one waits until the bug is cut */
+  const laps = (e) => Math.floor(e.roof / towers.length) - 1,
+    comes = (t, i) => {
+      if (!ring) return 0;
+      if (t.top) return burst - start;
+      const e = event('land').find((q) => q.roof % towers.length === i);
+      return e ? e.t - start - laps(e) * T : -T;
+    };
+  /** Shines only as bright as its house. In a still picture, and on a street that fits the frame, every light is on */
+  const burning = (h, points, inner) => {
+    if (still || !ring) return inner;
+    const { rest, move } = follow(points, h.at, T);
+    return move ? `<g opacity="${rest}">${move}${inner}</g>` : rest === '0' ? '' : rest === '1' ? inner : `<g opacity="${rest}">${inner}</g>`;
+  };
+  /** What moves by chance is made once for a house and repeated in its copies: nothing jumps when the loop starts again */
+  const once = (make) => {
+    const made = new Map();
+    return (h) => {
+      if (!made.has(h.t)) made.set(h.t, make(h.t));
+      return h.dx ? `<g transform="translate(${n(h.dx)} 0)">${made.get(h.t)}</g>` : made.get(h.t);
+    };
+  };
+  const flare = (x, y, size, more, inner = '') => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(size)}" fill="url(#flare)"${more}>${inner}</circle>`;
   /* The light of the signs: one soft gradient and one wet reflection for every colour */
   const tints = new Map(),
     tint = (color) => {
@@ -713,17 +777,32 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
     const [lw, lh] = t.art.lit,
       glass = image(`l-${t.style}`, `art/${t.style}-lit.webp`, lw, lh),
       glow = `<ellipse cx="${n(t.glow[0])}" cy="${n(t.glow[1])}" rx="${n(t.w * 0.95)}" ry="${n(t.glow[1] + 30)}" fill="url(#g${tint(t.color)})"/>`,
-      whole = slice(t, t.h) + glow + t.lights.map((c) => use(glass, c.x - lw / 2, c.y - lh / 2)).join('');
-    if (ring) defs.push(`<g id="w${i}">${whole}</g><g id="n${i}">${board}</g>`);
+      panes = (href) => t.lights.map((c) => use(href, c.x - lw / 2, c.y - lh / 2)).join(''),
+      lamps = panes(glass),
+      wall = slice(t, t.h) + glow + (ring && !still ? panes(image(`e-${t.style}`, `art/${t.style}-ember.webp`, lw, lh)) : ''),
+      at = comes(t, i);
+    if (ring) defs.push(`<g id="w${i}">${wall}</g><g id="o${i}">${lamps}</g><g id="n${i}">${board}</g>`);
+    // his step: the edge of the roof and the wall flare up in the colour of the project, the windows in red
+    if (ring && !still)
+      defs.push(
+        `<g id="f${i}">${glow}<g fill="none" stroke-linecap="round"><path d="M2 .5H${n(t.w - 2)}" stroke="${t.color}" stroke-width="2.6"/><path d="M4 .3H${n(
+          t.w - 4
+        )}" stroke="#fff" stroke-width=".9" stroke-opacity=".8"/></g>${
+          t.top ? '' : t.lights.map((c) => flare(c.x, c.y, Math.max(...t.art.win) * 1.05, ' opacity=".6"')).join('')
+        }</g>`
+      );
     for (const dx of copies) {
       const x = t.x + dx;
       if (!shown(x, t.w)) continue;
-      const roomy = t.w > 118 && !t.top;
+      const h = { t, dx, at: at + (dx / length) * T },
+        put = (id) => `<use href="#${id}${i}" x="${n(x)}" y="${t.y}"/>`,
+        roomy = t.w > 118 && !t.top;
+      houses.push(h);
       if (roomy) world.push(prop(own[hash(t.repo) % own.length], x + t.w * (i % 2 ? 0.86 : 0.14), t.y));
-      world.push(ring ? `<use href="#w${i}" x="${n(x)}" y="${t.y}"/>` : `<g transform="translate(${n(x)} ${t.y})">${whole}</g>`);
-      boards.push(ring ? `<use href="#n${i}" x="${n(x)}" y="${t.y}"/>` : `<g transform="translate(${n(x)} ${t.y})">${board}</g>`);
-      t.lights.forEach((c, k) => windows.push({ x: x + c.x, y: t.y + c.y, t, k }));
-      signs.push({ x: x + t.w / 2, color: t.color });
+      world.push(
+        ring ? put('w') + burning(h, BURN, put('o')) + (still ? '' : burning(h, FLASH, put('f'))) : `<g transform="translate(${n(x)} ${t.y})">${wall}${lamps}</g>`
+      );
+      boards.push(ring ? put('n') : `<g transform="translate(${n(x)} ${t.y})">${board}</g>`);
     }
   });
   world.push(
@@ -763,14 +842,15 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
       4
     )} ${n(bx - bug.w / 2, 2)} ${n(by + bw / 2 + bug.cap * 0.42, 2)})" d="${bug.d}" fill="#fff6f0"/></g>`
   );
-  const t1 = hit.t,
-    tc = t1 + 0.06,
-    slide = tc + 0.42,
-    burst = tc + 0.72,
-    gone = burst + 1.1,
-    // the next block shows up while he rests on the first roof, so he has something to wait for
-    rest = event('look')[0],
-    back = Math.min(hit.t0 - 2.1, Math.max((rest?.t ?? 99) + 0.55, hit.t0 - 4.2)) + T,
+  // the next block shows up while he rests on the first roof, so he has something to wait for. On a street that goes round it drops ahead of him, at the edge of the picture
+  const rest = event('look')[0],
+    back = (ring ? hit.t0 - (0.36 * W) / K.speed : Math.min(hit.t0 - 2.1, Math.max((rest?.t ?? 99) + 0.55, hit.t0 - 4.2))) + T,
+    fall = [
+      [back, [0, -26]],
+      [back + 0.3, [0, 0]],
+      [back + 0.38, [0, -3.4]],
+      [back + 0.48, [0, 0]],
+    ],
     arc = hit.blade.map(([a, b]) => [
       [X(a[0]), a[1]],
       [X(b[0]), b[1]],
@@ -830,10 +910,7 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
           [hit.t0 + 0.2, [-0.6, 0.2]],
           [hit.t0 + 0.28, [0.6, -0.3]],
           [hit.t0 + 0.36, [0, 0]],
-          [back, [0, -26]],
-          [back + 0.3, [0, 0]],
-          [back + 0.38, [0, -3.4]],
-          [back + 0.48, [0, 0]],
+          ...fall,
         ],
         [0, 0],
         '',
@@ -851,6 +928,21 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
         'translate'
       )}<use href="#cube"/></g></g><g clip-path="url(#low)"><use href="#cube"/></g></g></g>`
     );
+    if (ring) {
+      // the street goes round: at the end of the loop he runs towards the same house one lap further, its block has to be there
+      const wait = (v) => [
+        [start + 0.02, 0],
+        [back, 0],
+        [back + 0.22, v],
+        [start + T - 0.01, v],
+      ];
+      scene.push(
+        `<g transform="translate(${n(length)} 0)">${flare(bx, by + bw / 2, bw * 1.25, ' opacity="0"', K0(wait(0.34), 0.34))}<g opacity="0">${K0(
+          wait(1),
+          1
+        )}<g>${K0(fall, [0, 0], '', 'translate')}<use href="#cube"/></g></g></g>`
+      );
+    }
     scene.push(
       `<g fill="none" stroke-linecap="round" opacity="0">${K0(
         [
@@ -932,7 +1024,7 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
     for (const e of way.events) {
       if (!['land', 'push', 'skid', 'cut'].includes(e.kind)) continue;
       const at = e.kind === 'cut' ? e.end : e.t,
-        x = X(e.kind === 'cut' ? e.x1 : e.x),
+        x = X(e.kind === 'cut' ? e.x1 : e.x) + (ring && e.t < start ? length : 0), // what comes before the first frame is played at the end, one lap further
         k = (e.kind === 'land' ? 0.8 + e.hard * 0.8 : e.kind === 'push' ? 0.65 : 0.95) * size;
       if (!ring && (x < -10 || x > W + 10)) continue;
       const puff = `<ellipse cx="-9" cy="-2.5" rx="9" ry="4" fill="url(#dust)"/><ellipse cx="9" cy="-2.5" rx="9" ry="4" fill="url(#dust)"/><ellipse cy="-3.5" rx="7" ry="4.5" fill="url(#dust)"/>`;
@@ -1019,49 +1111,57 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
             (wrapped - 1.5) / frames.length,
             5
           )};${n((wrapped + 0.6) / frames.length, 5)}" dur="${n(T, 3)}s" repeatCount="indefinite"/>`;
-    live.push(`<g>${hide}${alive(frames, K.z, T, head)}</g>`);
+    live.push(`<g>${hide}${alive(frames, K.z, T, head, ring ? length : 0)}</g>`);
   }
-  /* The windows of the tallest tower answer the cut */
+  /* The windows of the tallest house answer the cut. On a street that fits the frame the others follow in a wave */
   if (!still)
-    windows.forEach((o) => {
-      const at = burst + (o.t.top ? 0.02 + o.k * 0.07 : 0.28 + Math.abs(o.x - bx) / 900),
-        s = Math.max(...o.t.art.win) * (o.t.top ? 1.5 : 1.05);
-      scene.push(
-        `<circle cx="${n(o.x)}" cy="${n(o.y)}" r="${n(s)}" fill="url(#flare)" opacity="0">${time.keys(
-          'opacity',
-          [
-            [at, 0],
-            [at + 0.09, o.t.top ? 0.95 : 0.55],
-            [at + 0.8, 0],
-          ],
-          0
-        )}</circle>`
-      );
-    });
+    for (const { t, dx } of houses)
+      if (!ring || (t.top && !dx))
+        t.lights.forEach((c, k) => {
+          const at = burst + (t.top ? 0.02 + k * 0.07 : 0.28 + Math.abs(t.x + c.x - bx) / 900);
+          scene.push(
+            flare(
+              t.x + c.x,
+              t.y + c.y,
+              Math.max(...t.art.win) * (t.top ? 1.5 : 1.05),
+              ' opacity="0"',
+              time.keys(
+                'opacity',
+                [
+                  [at, 0],
+                  [at + 0.09, t.top ? 0.95 : 0.55],
+                  [at + 0.8, 0],
+                ],
+                0
+              )
+            )
+          );
+        });
 
   /* Sparks climb out of the lit windows and nowhere else */
-  const sparks = [],
-    each = windows.length > 8 ? 2 : 4;
-  if (!still)
-    for (const o of windows)
-      for (let i = 0; i < each; i++) {
-        const w = o.t.art.win[0] * 0.4,
-          x = o.x + pick(-w, w),
-          y = o.y - o.t.art.win[1] * 0.2,
-          d = pick(4.2, 7.5),
-          b = pick(0, 9),
-          dx = pick(-16, 22),
-          rise = pick(60, 130);
-        sparks.push(
-          `<circle r="${n(pick(0.9, 1.9))}" fill="url(#spark)" opacity="0">${loop(
+  const each = houses.reduce((s, h) => s + h.t.lights.length, 0) > 8 ? 2 : 4,
+    climb = once((t) => {
+      let g = '';
+      for (const c of t.lights)
+        for (let i = 0; i < each; i++) {
+          const w = t.art.win[0] * 0.4,
+            x = t.x + c.x + pick(-w, w),
+            y = t.y + c.y - t.art.win[1] * 0.2,
+            d = pick(4.2, 7.5),
+            b = pick(0, 9),
+            dx = pick(-16, 22),
+            rise = pick(60, 130);
+          g += `<circle r="${n(pick(0.9, 1.9))}" fill="url(#spark)" opacity="0">${loop(
             '',
             `${n(x)} ${n(y)};${n(x + dx * 0.3)} ${n(y - rise * 0.5)};${n(x + dx)} ${n(y - rise)}`,
             d,
             b,
             'translate'
-          )}${loop('opacity', '0;.95;.7;0', d, b)}</circle>`
-        );
-      }
+          )}${loop('opacity', '0;.95;.7;0', d, b)}</circle>`;
+        }
+      return g;
+    }),
+    sparks = still ? [] : houses.map((h) => burning(h, CLIMB, climb(h)));
 
   const inside = [...world, ...sparks, ...boards, ...scene, ...cells, ...live].join('');
   out.push(
@@ -1083,18 +1183,21 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
     use(image('path', 'art/moonpath.webp', R * 1.9, sea * 1.25), mx - R * 0.95, water, ' opacity=".8"')
   );
   const streak = [0, 1].map((k) => image(`s${k}`, `art/streak${k}.webp`, 22, sea * 1.12)),
-    drops = windows
-      .map((o, i) => {
-        const d = pick(1.5, 2.6),
-          b = pick(0, 2),
-          x = o.x - 11;
-        return `<g>${loop('opacity', '1;.15;1', d, b)}<use href="${streak[0]}" x="${n(x)}" y="${water}"/></g>${
-          still
-            ? ''
-            : `<g opacity=".15">${loop('opacity', '.15;1;.15', d, b)}<use href="${streak[1]}" x="${n(x)}" y="${water}"/></g>`
-        }`;
-      })
-      .join('');
+    tremble = once((t) =>
+      t.lights
+        .map((c) => {
+          const d = pick(1.5, 2.6),
+            b = pick(0, 2),
+            x = t.x + c.x - 11;
+          return `<g>${loop('opacity', '1;.15;1', d, b)}<use href="${streak[0]}" x="${n(x)}" y="${water}"/></g>${
+            still
+              ? ''
+              : `<g opacity=".15">${loop('opacity', '.15;1;.15', d, b)}<use href="${streak[1]}" x="${n(x)}" y="${water}"/></g>`
+          }`;
+        })
+        .join('')
+    ),
+    drops = houses.map((h) => burning(h, BURN, tremble(h))).join('');
   /* A sign in the water: short ripples of its colour, two drawings take turns */
   for (const k of [0, 1]) {
     let g = '';
@@ -1110,17 +1213,16 @@ export function drawCity(projects, kind = 'wide', { still = false } = {}) {
     }
     defs.push(`<g id="r${k}" fill="currentColor">${g}</g>`);
   }
-  const wet = signs
-    .map(({ x, color }) => {
+  const mirror = once((t) => {
       const d = pick(2.1, 3.4),
         b = pick(0, 3);
-      return `<g transform="translate(${n(x)} ${water})" color="${color}"><ellipse cy="2" rx="30" ry="${n(sea * 0.95)}" fill="url(#g${tint(
-        color
-      )})" opacity=".55"/><g opacity=".9">${loop('opacity', '.9;.12;.9', d, b)}<use href="#r0"/></g>${
+      return `<g transform="translate(${n(t.x + t.w / 2)} ${water})" color="${t.color}"><ellipse cy="2" rx="30" ry="${n(
+        sea * 0.95
+      )}" fill="url(#g${tint(t.color)})" opacity=".55"/><g opacity=".9">${loop('opacity', '.9;.12;.9', d, b)}<use href="#r0"/></g>${
         still ? '' : `<g opacity=".12">${loop('opacity', '.12;.9;.12', d, b)}<use href="#r1"/></g>`
       }</g>`;
-    })
-    .join('');
+    }),
+    wet = houses.map(mirror).join('');
   out.push(
     ring && !still
       ? `<g transform="translate(${n(-cams[0])} 0)"><animateTransform attributeName="transform" type="translate" values="${[
