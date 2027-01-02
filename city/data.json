@@ -196,11 +196,19 @@
     "name": "JSqlParser",
     "note": "5.9k stars",
     "stars": 6000,
-    "merged": 1,
+    "merged": 3,
     "first": "2026-12-30T05:13:34Z",
     "pulls": [
       {
         "number": 3083
+      },
+      {
+        "number": 3085,
+        "title": "fix: keep every PIVOT and UNPIVOT clause of a FROM item"
+      },
+      {
+        "number": 3086,
+        "title": "fix: keep function arguments that start with a keyword"
       }
     ]
   },
@@ -428,7 +436,7 @@
     "repo": "SVG-Edit/svgedit",
     "name": "SVG-Edit",
     "note": "7.9k stars",
-    "stars": 7900,
+    "stars": 8000,
     "merged": 1,
     "first": "2026-12-31T18:51:53Z",
     "pulls": [
@@ -499,6 +507,160 @@
     "pulls": [
       {
         "number": 4919
+      }
+    ]
+  },
+  {
+    "repo": "PHP-CS-Fixer/PHP-CS-Fixer",
+    "name": "PHP-CS-Fixer",
+    "note": "13k stars",
+    "stars": 14000,
+    "merged": 1,
+    "first": "2027-01-01T18:23:15Z",
+    "pulls": [
+      {
+        "number": 10328,
+        "title": "fix: `ArraySyntaxFixer` - keep a keyword and `array` separated"
+      }
+    ]
+  },
+  {
+    "repo": "MHSanaei/3x-ui",
+    "name": "3x Ui",
+    "note": "52k stars",
+    "stars": 53000,
+    "merged": 1,
+    "first": "2027-01-01T18:28:04Z",
+    "pulls": [
+      {
+        "number": 7942,
+        "title": "fix(sub): name Shadowsocks ciphers the way client apps know them"
+      }
+    ]
+  },
+  {
+    "repo": "ron-rs/ron",
+    "name": "Ron",
+    "note": "4.0k stars",
+    "stars": 4100,
+    "merged": 1,
+    "first": "2027-01-01T20:24:28Z",
+    "pulls": [
+      {
+        "number": 682,
+        "title": "Fix round-tripping optional tuples in unwrapped newtype variants"
+      }
+    ]
+  },
+  {
+    "repo": "kucherenko/jscpd",
+    "name": "Jscpd",
+    "note": "6.7k stars",
+    "stars": 6800,
+    "merged": 1,
+    "first": "2027-01-01T21:00:45Z",
+    "pulls": [
+      {
+        "number": 1464,
+        "title": "fix(finder): scan files that are not UTF-8"
+      }
+    ]
+  },
+  {
+    "repo": "ianstormtaylor/slate",
+    "name": "Slate",
+    "note": "31k stars",
+    "stars": 32000,
+    "merged": 1,
+    "first": "2027-01-01T23:51:02Z",
+    "pulls": [
+      {
+        "number": 6510,
+        "title": "Keep pasted blocks inside an isolated block"
+      }
+    ]
+  },
+  {
+    "repo": "electerm/electerm",
+    "name": "Electerm",
+    "note": "16k stars",
+    "stars": 16000,
+    "merged": 1,
+    "first": "2027-01-02T00:43:19Z",
+    "pulls": [
+      {
+        "number": 5279,
+        "title": "Keep the existing file when \"New file\" gets a name that is already taken"
+      }
+    ]
+  },
+  {
+    "repo": "linshenkx/prompt-optimizer",
+    "name": "Prompt Optimizer",
+    "note": "44k stars",
+    "stars": 44000,
+    "merged": 1,
+    "first": "2027-01-02T06:11:11Z",
+    "pulls": [
+      {
+        "number": 436,
+        "title": "fix(ui): keep variables saved by another component or window"
+      }
+    ]
+  },
+  {
+    "repo": "urfave/cli",
+    "name": "Cli",
+    "note": "24k stars",
+    "stars": 24000,
+    "merged": 1,
+    "first": "2027-01-02T07:14:28Z",
+    "pulls": [
+      {
+        "number": 2739,
+        "title": "fix: reset TextFlag and GenericFlag values between runs"
+      }
+    ]
+  },
+  {
+    "repo": "0xJacky/nginx-ui",
+    "name": "Nginx Ui",
+    "note": "12k stars",
+    "stars": 12000,
+    "merged": 1,
+    "first": "2027-01-02T07:38:38Z",
+    "pulls": [
+      {
+        "number": 2403,
+        "title": "fix(backup): back up a directory that is a symbolic link"
+      }
+    ]
+  },
+  {
+    "repo": "career-ops-hq/career-ops",
+    "name": "Career Ops",
+    "note": "92k stars",
+    "stars": 92000,
+    "merged": 1,
+    "first": "2027-01-02T07:56:14Z",
+    "pulls": [
+      {
+        "number": 10746,
+        "title": "fix(tracker): keep one title in two cities as two rows"
+      }
+    ]
+  },
+  {
+    "repo": "danielmiessler/Fabric",
+    "name": "Fabric",
+    "note": "45k stars",
+    "stars": 45000,
+    "merged": 1,
+    "first": "2027-01-02T08:13:43Z",
+    "pulls": [
+      {
+        "number": 2552,
+        "title": "fix(openai): keep the text of all messages in a Responses API reply"
       }
     ]
   }
